@@ -223,6 +223,8 @@ as many new ones in the fixes: the run 45, the re-read 45.
   reader, by the document they sit in. Its findings, lows included, with evidence, wait
   for the next release page, off the tree in the maintainer's
   `~/.local/share/baseline-review/2026-12-04-bbc0cbe.json`, beside the first read's.
+  **They wait for the next review run, on Andy's word of 2026-12-04:** none holds a
+  tag, and each wave of fixes so far found about as many new mediums as it closed.
   - `README.md`: the waiver example has a tier-2 waiver change the tier-1 CSP.
   - `SKILL.md`: the test for a baseline project fails for every CLI tool and every
     library, but step 1 then sends them to their checklists.
