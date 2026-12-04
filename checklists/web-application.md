@@ -497,6 +497,7 @@ boxes are tier 1.
   - [ ] It is the git tag, not the commit id or the per-boot id
   - [ ] Not a pseudo-version off an older major — past v1 the module path carries `/vN`
 - **In front of the app:**
+  - [ ] The deployment sets `ENV=prod` and `BASE_URL` — tier 1
   - [ ] TLS terminates there
   - [ ] The app is reachable from nothing else
   - [ ] The proxy writes its own `X-Forwarded-For`

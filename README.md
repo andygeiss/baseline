@@ -214,6 +214,9 @@ left is in [VERIFICATION.md](VERIFICATION.md) *Owed*.
   *Never log*).
 - A test never sending a request off this machine
   ([patterns/go-testing.md](patterns/go-testing.md) *Idioms*).
+- A deployment setting `ENV=prod` and `BASE_URL`, which turn on the `Secure` cookie and
+  refuse the log mail transport ([operations/web-application.md](operations/web-application.md)
+  *Environment contract*).
 - The Go pin, when its note names a security fix
   ([operations/ci.md](operations/ci.md) *The Go version*).
 - Every rule about how a secret is handled: a service's secret arrives as a file and its
