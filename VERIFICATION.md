@@ -600,7 +600,7 @@ checklists, `patterns/go-library.md`, `go-cli.md`, `go-errors-logging.md`,
 
 ### The reference, behind this corpus
 
-The reference follows `0a55366`, the last commit that changes anything a project reads:
+The reference follows `c2d6734`, the last commit that changes anything a project reads:
 its `SPEC.md` pins that commit, and `make check`, `make ci` and `./verify.sh` exit 0
 against it (97 steps). Two things are behind, and condition 2 needs each settled:
 
