@@ -2,12 +2,12 @@
 
 **Tier 1** (safety — never waived) · Last verified: 2026-11-10
 
-What a delete reaches, a credential resolving to a row rather than to an id, a user id
-never handed out twice, the actor predicate on the delete itself, and no migration
-dropping a table a foreign key names are tier 1. Which
-tables anonymize rather than erase, where the confirmation lives, the janitor, and how
-many snapshots the binary keeps are tier 2: the first two decide how a delete reads,
-the last two how long a copy can outlive it.
+What a delete reaches, their queued mail and their bytes included, a credential resolving
+to a row rather than to an id, a user id never handed out twice, the actor predicate on
+the delete itself, and no migration dropping a table a foreign key names are tier 1. Which
+tables anonymize rather than erase, where the confirmation lives, and how many snapshots
+the binary keeps are tier 2: the first two decide how a delete reads, the last how long a
+copy can outlive it.
 
 Every other document here rules data arriving. This one rules data leaving, and it is the
 one that composes: deleting a person touches their rows
@@ -207,10 +207,10 @@ from now with no `REFERENCES` clause:
 
 ```go
 // Reading the schema at runtime is the whole point: a table created next year is
-// in this test the day it exists. A test that names its tables goes stale in the
-// same commit that creates the problem.
+// in this test the day it exists. columns answers every column whatever its type:
+// VARCHAR(26), or no type at all, holds an id as well as TEXT does.
 for _, table := range tableNames(t, db) {
-	for _, col := range textColumns(t, db, table) {
+	for _, col := range columns(t, db, table) {
 		var n int
 		// Identifiers cannot be bound, so they are quoted from sqlite_master —
 		// never from anything a request touched.
@@ -228,12 +228,11 @@ for _, table := range tableNames(t, db) {
 Seed one row for the user in every table the app writes before deleting, or the test proves
 only that empty tables are empty.
 
-**It finds references, not copies**, and that is the limit worth knowing before you trust
-it. A row holding somebody's data under another name — an address in an outbox, a display
-name copied at write time — carries no id for the sweep to match, so it stays green while
-the data stays. Name those columns and assert on them by value. The session table is
-invisible for a third reason: its id sits inside an opaque payload rather than a column,
-which is what the next test is for. And no query sees what SQLite leaves in the file:
+**It finds references, not copies**, and that is its limit. A row holding somebody's data
+under another name — an address in an outbox, a display name copied at write time —
+carries no id for the sweep to match, so it stays green while the data stays. Name those
+columns and assert on them by value. The session table is invisible too: its id sits
+inside an opaque payload rather than a column, which is what the next test is for. And no query sees what SQLite leaves in the file:
 with `secure_delete` off, the driver's default, a deleted row's bytes stay readable
 there until the page is reused. A snapshot written after the delete holds none of them.
 

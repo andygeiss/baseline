@@ -57,8 +57,13 @@ HTML over the wire with no client framework tax. Performance work is therefore
   }
   ```
 
-  Every `/static/` URL in templates carries a version-busting query string
-  (`/static/css/app.css?v={{version}}` — the CSS *and* the htmx script). `version` is
+  Every `/static/` URL a template writes carries a version-busting query string
+  (`/static/css/app.css?v={{version}}` — the CSS, the favicon *and* the htmx
+  script), with one exception: the font preload carries none. It must match the
+  font URL inside `app.css` byte for byte, and a static file cannot call
+  `version`. URLs inside static files version by filename instead: the
+  self-hosted font ([css-typography.md](css-typography.md)) and the manifest
+  icons ([pwa.md](pwa.md) rule 4). `version` is
   a template function registered via `Funcs` before parsing, returning the build
   version (see
   [operations/web-application.md](../operations/web-application.md)) — one template
@@ -77,8 +82,9 @@ HTML over the wire with no client framework tax. Performance work is therefore
 
 `immutable` is a promise no reload can take back. A browser holding one of these
 files never asks for it again — not on a reload, not on a hard reload, not for a
-year. The version in the URL is the only thing that can break that promise, so
-the rule is stricter than "read `debug.ReadBuildInfo`":
+year. Only a changed URL breaks that promise: a new version string, or a new
+filename for the files above that carry none. So the rule is stricter than
+"read `debug.ReadBuildInfo`":
 
 > **Two builds with different assets MUST NOT share a version string.**
 

@@ -47,20 +47,19 @@ with scripts off.
    `tinygo info -target wasm <the module's flags>` prints, comma-separated —
    `-scheduler` and `-gc` change them — and `make wasm` checks it against that output.
    A third-party package in the list fails staticcheck on code the project cannot
-   change. The template is shown as a Makefile writes it (`$$`), and a line that uses the
-   list fails closed:
+   change. Shown as a Makefile writes it (`$$`), every line that uses the list fails
+   closed:
    `l=$$(<list>) && test -n "$$l" && GOOS=js GOARCH=wasm go vet -tags $(WASM_TAGS) $$l`.
-   A failing `go list`, an unescaped `$` among them, or an empty list otherwise leaves
-   `go vet` vetting `.`, which passes wherever `.` is a clean package. `staticcheck` and
+   Otherwise a failing `go list`, an unescaped `$`, or an empty list leaves the tool
+   checking `.`, which passes wherever `.` is clean. `staticcheck` and
    `go fix -diff` are as blind to those files; a project may give each a `js/wasm` line
-   of its own over the same list, and nothing else checks them:
-   `GOOS=js GOARCH=wasm go fix -diff -tags $(WASM_TAGS) $$l` and
-   `go run -exec 'env GOOS=js GOARCH=wasm' honnef.co/go/tools/cmd/staticcheck@latest -tags $(WASM_TAGS) $$l`.
+   of its own, and nothing else checks them:
+   `l=$$(<list>) && test -n "$$l" && GOOS=js GOARCH=wasm go fix -diff -tags $(WASM_TAGS) $$l` and
+   `l=$$(<list>) && test -n "$$l" && go run -exec 'env GOOS=js GOARCH=wasm' honnef.co/go/tools/cmd/staticcheck@latest -tags $(WASM_TAGS) $$l`.
    `GOOS` in front of `go run` would build staticcheck for the browser. A function
    TinyGo exports (`//export`, `//go:wasmexport`) carries
-   `//lint:ignore U1000 exported to JavaScript`. Over `./...` both lines fail on any
-   server package that cannot build for `js/wasm`, such as one that imports the SQLite
-   driver.
+   `//lint:ignore U1000 exported to JavaScript`. Over `./...` both fail on any server
+   package that cannot build for `js/wasm`, such as one importing the SQLite driver.
 4. **The browser packages stay small.** A `deps_test.go`
    ([go-project-layout.md](go-project-layout.md) rule 3) forbids `net/http`, `os/signal`,
    and `golang.org/x/sync/...` in every package the module compiles, its `go list -deps`

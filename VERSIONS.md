@@ -35,14 +35,14 @@ model request. See [patterns/go-llm-adapter.md](patterns/go-llm-adapter.md).
 
 ## Version policy
 
-- **Go:** Adopt a new major (x.y) release after its first patch release (x.y.1) unless a
-  project needs a new feature immediately. Always run the latest patch release —
+- **Go:** The baseline adopts a new major (x.y) at its first patch (x.y.1); a project
+  never moves ahead of this row. Always run the latest patch release —
   that is where security fixes ship. Set `go 1.27` in `go.mod`; do not pin toolchain patch
   versions in the repo. A new Go minor waits for a TinyGo row that builds it.
 - **TinyGo:** Track the newest release once it has built the reference's module. A
   project moves with this row and rebuilds its module in the same commit.
-- **htmx:** Track the latest 4.x patch. A new major is adopted by a baseline release of its
-  own; projects move with that release. Vendor the file (self-host, no CDN in production).
+- **htmx:** Use exactly the row's version. A newer patch, minor or major is adopted by a
+  baseline release; projects move with it. Vendor the file (self-host, no CDN in production).
 - **Dependencies:** Update by hand on this file's 90-day cycle. The procedure is in
   [operations/ci.md](operations/ci.md), with the `make ci` re-scan of every live
   repository that goes with it. No bot, no CI server.

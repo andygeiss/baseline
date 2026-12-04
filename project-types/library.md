@@ -13,10 +13,10 @@ nobody imports twice is an application's internal package with extra ceremony.
 | Concern | Rule |
 |---|---|
 | Language | Go stdlib. MUST. Same conventions as everywhere: [stack/go.md](../stack/go.md). |
-| Third-party dependencies | **Zero.** MUST — a library taxes every consumer with its dependency tree. Any exception is justified in the README and weighed against not extracting the library at all. |
+| Third-party dependencies | **Zero.** MUST — a library taxes every consumer with its dependency tree. Any exception is a tier-2 waiver, recorded as [README.md](../README.md) *Which rules can be waived* defines, and weighed against not extracting the library at all. |
 | Binaries / assets | MUST NOT ship a `main` package, embedded assets, or CLI. A module is a library or a program, not both. |
 | Logging | MUST NOT log. Return errors; the consumer decides what is log-worthy. |
-| License | MUST carry a `LICENSE` file (MIT unless there is a reason otherwise) — an unlicensed public repo is legally unusable. |
+| License | A public library MUST carry a `LICENSE` file (MIT unless there is a reason otherwise) — an unlicensed public repo is legally unusable. A private one chooses its terms. |
 | Local commands | MUST use the `Makefile` from [stack/makefile.md](../stack/makefile.md), with its rule-5 library adjustments. |
 | Specification | MUST carry `SPEC.md` at the repo root. Job and Why, one line each — the package doc comment is the long form; Guardrails pointing at the waivers and the named decisions; Done means: the checklist plus `make ci`. Every task's brief is a delta against it — [README.md](../README.md) *The task brief*. |
 
@@ -77,7 +77,8 @@ Working on a library that already follows this document? That file and the libra
 ## Compatibility discipline
 
 - **Start at v0** and stay there until the API has survived contact with at least
-  two real consumers. v0 is the design phase; break freely, note it in the tag message.
+  two real consumers. v0 is the design phase; break freely. A break before v1 is a minor bump,
+  noted in the tag message.
 - **Tagging v1.0.0 is the promise:** from then on, nothing exported is renamed,
   removed, or changed in behavior that consumers can observe. Additions are minor
   releases; fixes are patches.

@@ -81,9 +81,9 @@ consumer copies.
 
 ## Fuzzing with a seed corpus
 
-Any parser of untrusted input gets a fuzz test whose seeds encode the known
-edge cases. Assert properties (no panic, round-trip stability), never exact
-outputs:
+Every parser, and any function taking untrusted input, gets a fuzz test
+([go-testing.md](go-testing.md)). Its seeds encode the known edge cases.
+Assert properties (no panic, round-trip stability), never exact outputs:
 
 ```go
 func FuzzParse(f *testing.F) {
@@ -114,7 +114,7 @@ func FuzzParse(f *testing.F) {
 
 Semver tags `vX.Y.Z`, under the tag discipline of
 [operations/cli-release.md](../operations/cli-release.md) — bar its `go install` check,
-which cannot run on a library — with the library's contract in place of the CLI's. Major = any of:
+which cannot run on a library — with the library's contract in place of the CLI's. From v1.0.0 on, major = any of:
 
 - Renaming or removing an exported symbol, changing a signature, or removing
   a struct field.
@@ -124,12 +124,24 @@ which cannot run on a library — with the library's contract in place of the CL
   accept interfaces and return structs: exported interfaces are rare on
   purpose.)
 
-Additions (new function, method, field) are minor; fixes are patches.
+Additions (new function, method, field) are minor; fixes are patches. Under v0
+a break is a minor bump, noted in the tag message: v0 promises no
+compatibility ([project-types/library.md](../project-types/library.md)).
 
-- **Deprecate before removing:** a `// Deprecated: use [NewThing].` line above
-  the old symbol keeps it working through the current major while consumers'
-  staticcheck runs flag its uses. Removal waits for the next major — which is
-  fought hard ([project-types/library.md](../project-types/library.md)).
+- **Deprecate before removing:** end the old symbol's doc comment with a
+  `Deprecated:` paragraph. A blank `//` line must set it off; without one,
+  pkg.go.dev and staticcheck miss it. The symbol keeps working through the
+  current major, and consumers' staticcheck runs flag its uses:
+
+  ```go
+  // OldThing parses s the old way.
+  //
+  // Deprecated: use [NewThing].
+  func OldThing(s string) error { return NewThing(s) }
+  ```
+
+  From v1 on, removal waits for the next major — which is fought hard
+  ([project-types/library.md](../project-types/library.md)).
 - **A bad release is fixed forward** — never move or delete a published tag
   (the Rollback section of
   [operations/cli-release.md](../operations/cli-release.md) explains why). If
@@ -142,6 +154,9 @@ Additions (new function, method, field) are minor; fixes are patches.
   The version stays downloadable, but `go` warns consumers who have it and
   `@latest` skips it.
 - **`/v2`, when it truly cannot be avoided:** the module line becomes
-  `module github.com/andygeiss/mylib/v2`, tags start at `v2.0.0`, and every
-  consumer must edit its imports — the split that makes the project type call
-  it a design failure to learn from.
+  `module github.com/andygeiss/mylib/v2`, and so does every import of the
+  module in its own tests and examples, before the tag exists. Miss one and
+  `go test` asks you to `go get` the old path; doing so makes the tests run
+  against v1. Tags start at `v2.0.0`, and every consumer must edit its
+  imports — the split that makes the project type call it a design failure to
+  learn from.

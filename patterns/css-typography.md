@@ -57,8 +57,12 @@ user's font-size setting:
 
 The `rem` term in every `clamp()` is load-bearing, not decoration: a size built
 from `vw` alone ignores the user's font-size setting and fails WCAG 1.4.4. The
-`vw` term widens the type on wide screens; the `rem` term is what keeps it
-zoomable.
+`vw` term widens the type on wide screens; the `rem` term makes it follow the
+user's font size. It does not carry page zoom on its own: browsers do not scale
+`vw` when the page zooms, so a wide clamp can stop short of 200%. Text passes at
+the 500% zoom limit when the maximum is at most 2.5 times the minimum
+([Smashing, 2023-11](https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/)).
+The three clamps here stay under 1.5 times.
 
 `font: inherit` joins the other base-layer rules on these same elements — the
 four declarations [css-layout.md](css-layout.md) prescribes for narrow screens
@@ -175,7 +179,9 @@ across several files, which is machinery this stack does not need.
    `1rem`, and never smaller — the `em` steps above (`small`, code) size
    against the text they sit in, not against a shrunken body.
 3. **No size tokens, no modular scale.** Sizes are `clamp()` on the element,
-   and every `clamp()` keeps a `rem` term (WCAG 1.4.4). A `--text-*` ladder is
+   and every `clamp()` keeps a `rem` term, so the user's font size applies.
+   That term alone does not pass WCAG 1.4.4 under page zoom (see *The
+   scale*). A `--text-*` ladder is
    the value-named token the role discipline in
    [css-tokens.md](css-tokens.md) rejects.
 4. **Two families, at most.** `--font-body` and `--font-mono`. A third family

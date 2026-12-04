@@ -117,21 +117,19 @@ Two answers, decided per route by the table's last row and written in the README
 
 | | Bytes in a SQLite `BLOB` | Bytes in a directory |
 |---|---|---|
-| **Backups** | The backup you already have covers them. | A second thing to copy off the box; `VACUUM INTO` cannot see them. |
+| **Backups** | The backup you already have covers them. | The backup ([go-sqlite.md](go-sqlite.md) *Backups*) MUST copy this directory off the box too, and its restore opens a file: `VACUUM INTO` and the WAL miss it. |
 | **Atomicity** | The row and the bytes commit together. | Two writes that can disagree — hence the delete order below. |
 | **Good for** | What fits the blanket 1 MiB cap. | Any route that raised its cap. |
 
 Bytes on disk go through one `*os.Root` the store holds, on a directory of its own beside
 the database — `Create`, `Rename`, `Open`, `Remove`, never a joined path. `os.Root` opens each path element against a held directory
 descriptor, so a name that climbs out with `..` or through a symlink is refused by the
-`openat` itself instead of by a check somebody has to remember. That matters most after
-upload: the janitor below and the deletion path both join a database string to a
-directory. Writes still go to
+`openat` itself instead of by a check somebody has to remember. The janitor and the deletion path both
+join a database string to a directory. Writes still go to
 a temp file in the **same directory** and are renamed into place — `os.Rename` is atomic
 within a filesystem and fails across one.
 
-**A blob has no delete order and needs no sweeper** — the row *is* the bytes, so they
-cannot disagree.
+**A blob needs no delete order and no sweeper:** the row *is* the bytes.
 
 **On disk, delete the row first and the bytes second.** A row whose bytes are gone is a
 broken download the reader sees; bytes whose row is gone are garbage nobody sees. Only one

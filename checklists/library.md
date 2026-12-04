@@ -14,9 +14,9 @@ preference.
 
 ## Every library
 
-No trigger: these fire for every library. Layout, doc comments, and release mechanics are
-ruled by `patterns/go-library.md`; the port rules by `patterns/go-ports-adapters.md`. Both
-are required reading.
+No trigger: these fire for every library. Language conventions are ruled by `stack/go.md`;
+layout, doc comments, and release mechanics by `patterns/go-library.md`; the port rules by
+`patterns/go-ports-adapters.md`. All three are required reading.
 
 ### Justification
 
@@ -114,7 +114,7 @@ gate.
 - [ ] No `.github/dependabot.yml`
 - [ ] No `export-ignore` in `.gitattributes`
 - **If the project has OS-specific files (`//go:build <os>`, or a `_<os>.go` file name):**
-  - [ ] `GOOS=<os> go vet ./...` passed for each such OS before the push (for a WebAssembly client, js/wasm is not `./...`: `check`'s line over `patterns/wasm-client.md` rule 3's package list is this box)
+  - [ ] `GOOS=<os> go vet ./...` passed for each such OS before the push — for `//go:build unix`, each Unix the library claims, Linux at least, each with a `GOARCH` (`operations/ci.md`)
 - **If a file carries a custom build tag, not a GOOS/GOARCH (`//go:build <tag>`, but not `ignore` or `unix`):**
   - [ ] `check` has a `go vet -tags <tag> ./...` line for each tag set (TinyGo's: `$(WASM_TAGS)`, `stack/makefile.md` rule 1)
 - **If a recipe runs a tool whose output is committed or flashed (generated code, a module) — not `go build`, not a formatter:**
@@ -138,5 +138,5 @@ one.
 
 ## Fixing something measurably slow
 
-`patterns/go-performance.md` — and not before. No box: the rule is *don't*, and a rule
-nobody can be in the middle of violating has nothing to check at the end.
+`patterns/go-performance.md` — and not before. No box: the rule is *don't*, so a finished
+task has nothing to check.

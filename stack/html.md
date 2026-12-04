@@ -2,8 +2,7 @@
 
 **Tier 2** (shape — waived only on the record) · Last verified: 2026-10-27 · Target: WHATWG Living Standard
 
-The no-JavaScript rule is the one the README's waiver example is written about, so read
-that example before waiving it.
+Read the README's waiver example before waiving the no-JavaScript rule.
 
 HTML is the application. Links and forms are the API; the DOM is the client-side state.
 
@@ -14,7 +13,7 @@ htmx file, but a WebAssembly client's two (below). Consequences of this rule:
 
 - Interactivity beyond htmx swaps comes from native elements:
   `<details>`/`<summary>` (disclosure), `<dialog>` (modals, via `command`/`commandfor`
-  invoker attributes where Baseline, otherwise a full-page fallback), `popover`
+  invokers — Baseline Newly, so always with a full-page fallback), `popover`
   (menus, tooltips — Baseline Newly as of 2026: unsupported browsers render the
   content inline instead of hidden, so use it only where that degrades acceptably,
   otherwise `<details>`), `<datalist>` (autocomplete), form `required`/`pattern`/`min`/`max`
@@ -45,13 +44,14 @@ htmx file, but a WebAssembly client's two (below). Consequences of this rule:
   = tab order; no positive `tabindex`.
 - Color contrast ≥ 4.5:1 for text (WCAG 2.2 AA is the bar).
 - After an htmx swap, ensure focus and announcements still make sense — swap the
-  smallest fragment that changed, and use `aria-live="polite"` regions for
-  out-of-band status updates.
+  smallest fragment that changed. A status update fills an `aria-live="polite"` region
+  that stays in the page: swap its contents (`hx-swap-oob="innerHTML"`), never the
+  region, or nothing is announced.
 
 ## Document skeleton
 
-This *is* `web/templates/layout.html` — the shell every page renders into. Every page
-template MUST define `title` and `main` (see
+This *is* `web/templates/layout.html` — the shell every page renders into; `lang` names
+the pages' language. Every page template MUST define `title` and `main` (see
 [patterns/htmx-server-rendering.md](../patterns/htmx-server-rendering.md)); `version`
 is a template function from build info, not a data field (see
 [patterns/go-performance.md](../patterns/go-performance.md)).
@@ -102,7 +102,6 @@ link; [patterns/css-typography.md](../patterns/css-typography.md) defines it,
 including why that one URL carries no `?v={{version}}`.
 
 Spot-check markup with https://validator.w3.org/nu/ —
-`Attribute "hx-…" not allowed` errors are expected (htmx attributes are not part
-of the HTML standard; htmx also accepts the `data-hx-*` spelling if a project
-needs a clean report, but the ecosystem-standard `hx-*` wins on maintainability).
+`Attribute "hx-…" not allowed` errors are expected (htmx attributes are not HTML;
+keep `hx-*`, not the `data-hx-*` spelling).
 Any *other* error gets fixed.

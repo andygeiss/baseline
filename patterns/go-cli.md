@@ -42,10 +42,12 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
   for — the test would need a process to feed it.
 - **`signal.NotifyContext`** cancels `ctx` on the first Ctrl-C/SIGTERM so the
   current unit of work can finish or roll back. The registration stays active
-  until `stop()` runs, so further Ctrl-Cs are swallowed — in a tool whose
-  shutdown can take more than a heartbeat, restore the force-kill escape hatch by
-  adding `go func() { <-ctx.Done(); stop() }()` right after creating the context
-  (unregistering returns the signal to what it was: terminate, unless the tool was
+  until `stop()` runs, so further Ctrl-Cs are swallowed. Two kinds of tool MUST
+  restore the force-kill escape hatch: one that can block on a read no context
+  reaches, stdin above all, and one whose shutdown can take more than a heartbeat.
+  Add `go func() { <-ctx.Done(); stop() }()` right after creating the context.
+  The first signal cancels a context the stdin read never sees; the second one
+  ends the tool (unregistering returns the signal to what it was: terminate, unless the tool was
   started with it ignored).
 - **`run` maps the parser's three outcomes itself** when it uses
   [go-config.md](go-config.md)'s `parseConfig`: `flag.ErrHelp` returns `nil`, a
@@ -240,21 +242,35 @@ are in [operations/web-application.md](../operations/web-application.md)
 
 ## Long-running work
 
-- Pass `ctx` all the way down; every loop iteration and every I/O call must be
-  cancellable. `ctx.Err()` after the loop tells you whether you finished or were
-  interrupted — an interrupted run SHOULD exit non-zero.
+- Pass `ctx` all the way down: every loop checks it between iterations, and every
+  I/O call that takes a context gets this one. A read from stdin takes none, so the
+  escape hatch above is the way out of it. `ctx.Err()` after the loop tells you
+  whether you finished or were interrupted — an interrupted run SHOULD exit non-zero.
 - Partial work must be safe: either each unit of work is atomic (temp file +
   rename, SQLite transaction) or the tool is idempotent so rerunning repairs the
   interruption.
 
 ## Testing
 
-`run` takes its streams and args, so tests need no process machinery:
+`run` takes its streams and args, so tests need no process machinery. A test
+never lets the developer's shell pick the server or the token: it clears every
+`MYTOOL_*` variable and points `-addr` at a server it starts itself, so a
+configured shell cannot send its real token to the real API:
 
 ```go
 func TestRun_Fetch(t *testing.T) {
+	// No t.Parallel: t.Setenv forbids it, and restores each variable afterwards.
+	for _, k := range []string{"MYTOOL_ADDR", "MYTOOL_TOKEN", "MYTOOL_TOKEN_FILE"} {
+		t.Setenv(k, "")
+	}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// answer the way the real API does
+	}))
+	t.Cleanup(srv.Close)
+
 	var stdout, stderr bytes.Buffer
-	err := run(t.Context(), []string{"fetch", "-limit", "2"}, &stdout, &stderr)
+	args := []string{"fetch", "-addr", srv.Listener.Addr().String(), "-limit", "2"}
+	err := run(t.Context(), args, &stdout, &stderr)
 	if err != nil {
 		t.Fatalf("run: %v (stderr: %s)", err, stderr.String())
 	}
@@ -262,7 +278,8 @@ func TestRun_Fetch(t *testing.T) {
 }
 ```
 
-Table-test the argument surface: happy path per subcommand (or the single
+Table-test the argument surface, each case with the same cleared variables and
+fake server: happy path per subcommand (or the single
 command), unknown command and top-level `-h` where dispatch exists, bad flag
 and a stray argument before a flag (expect `errUsage`), and — where `-json` exists — that each line of the output
 parses back with `encoding/json/v2`. Strategy and coverage bar per

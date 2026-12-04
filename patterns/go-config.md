@@ -50,8 +50,7 @@ func parseConfig(args []string, stderr io.Writer) (Config, error) {
 	level := fs.String("log-level", cmp.Or(os.Getenv("LOG_LEVEL"), "info"), "debug|info|warn|error (env LOG_LEVEL)")
 	base := fs.String("base-url", os.Getenv("BASE_URL"), "public origin for emailed links (env BASE_URL)")
 
-	// Rule 5: the variables that are not flags have nowhere else to be
-	// documented, so -h names them too. Without this, -h is a partial contract.
+	// Rule 5: -h names the variables that are not flags too.
 	fs.Usage = func() {
 		fmt.Fprintf(stderr, "Usage of server:\n")
 		fs.PrintDefaults()
@@ -83,6 +82,9 @@ func parseConfig(args []string, stderr io.Writer) (Config, error) {
 	if c.Env != "dev" && c.Env != "prod" {
 		return Config{}, fmt.Errorf("ENV %q: want dev or prod", c.Env)
 	}
+	if c.Env == "prod" && *base == "" {
+		return Config{}, errors.New("ENV=prod: set BASE_URL to the public origin")
+	}
 	// url.Parse errors on almost nothing: "evil.example", "/reset" and
 	// "javascript:alert(1)" all parse. The scheme and the host are the check.
 	raw := cmp.Or(*base, "http://"+net.JoinHostPort(c.Host, c.Port)) // -host/-port are parsed by now
@@ -98,6 +100,9 @@ func parseConfig(args []string, stderr io.Writer) (Config, error) {
 	key, err := readCredential("smtp-key")
 	if err != nil {
 		return Config{}, err
+	}
+	if c.Env == "prod" && key == "" {
+		return Config{}, errors.New("ENV=prod: write the SMTP key to $CREDENTIALS_DIRECTORY/smtp-key")
 	}
 	c.SMTPKey = Secret(key)
 	return c, nil
@@ -170,7 +175,7 @@ after the arguments parsed. Printing happens in exactly one place per failure ki
    default, validated at boot.** `BASE_URL` is the one this baseline names: no request
    carries a trustworthy answer for where the app lives, so
    [go-email.md](go-email.md)'s tier-1 rule has nothing to build a link from without it.
-   The fallback is the listener's own address, so a deployment behind anything MUST set it.
+   The fallback is the listener's own address, so `parseConfig` refuses `ENV=prod` without it.
 9. **The sender address is refused at boot when it holds a carriage return or newline.**
    It is written into every mail header unchecked after that
    ([go-email.md](go-email.md)).
@@ -184,15 +189,12 @@ whatever inspects the running service. A file is neither. The deployment puts on
 per secret in a directory and names that directory in `$CREDENTIALS_DIRECTORY` — the
 contract is in [operations/web-application.md](../operations/web-application.md).
 
-`readCredential(name)` is the whole mechanism: an unset `$CREDENTIALS_DIRECTORY` returns
-`"", nil` — the normal case in dev, and **the caller decides whether an empty secret is
-fatal**. Otherwise it reads the
-named file in that directory and `strings.TrimSpace`s the result, since the file usually
-ends in a newline.
+`readCredential(name)` is the whole mechanism. It reads the named file in that directory
+and `strings.TrimSpace`s the trailing newline. An unset `$CREDENTIALS_DIRECTORY` returns
+`"", nil`: normal in dev, and **`parseConfig` refuses the empty secret under `ENV=prod`**.
 
 `$CREDENTIALS_DIRECTORY` holds a directory path rather than a secret, points somewhere only
-the service user can read, and is unset in a plain `go run`. Its name is tied to no runtime,
-so moving the app elsewhere changes the deployment and no Go.
+the service user can read, and is unset in a plain `go run`.
 
 **Keep secrets out of the logs.** Logging the whole config at boot is useful right up
 until it prints a key:

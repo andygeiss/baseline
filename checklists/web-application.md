@@ -20,7 +20,9 @@ so. No waiver for any of those; there is a fix.
 - [ ] htmx is the only `<script>`, but that pattern's two
 - [ ] No service worker registered
 - [ ] No CSS, font, icon, or script loaded from a third-party origin
-- [ ] Single static binary builds: `CGO_ENABLED=0 go build ./cmd/server`
+- [ ] `make build` builds one static binary
+- [ ] `internal/` holds the code, by feature (`patterns/go-project-layout.md`)
+- [ ] `domain` imports neither `app` nor `store`
 - [ ] The binary never serves TLS (`patterns/local-https.md`)
 - [ ] Routes registered in one file
 - [ ] Every mutation is a POST route, never PUT or DELETE, but a WebAssembly client's socket
@@ -109,7 +111,7 @@ required reading, not a trigger.
 
 `patterns/htmx-server-rendering.md` — which one to send, and how the shell composes.
 
-- [ ] Every feature works with htmx disabled (plain forms/links, full-page renders)
+- [ ] Every feature works with htmx disabled
 - [ ] Navigation-like htmx GETs use `hx-push-url`; back button behaves
 - [ ] Requests >100 ms show an indicator, except a background poll
 - [ ] Destructive actions have `hx-confirm`
@@ -277,7 +279,7 @@ the tokens layer and dark mode.
 
 `patterns/go-file-uploads.md` — the generated name, the sniffed type, and serving it back.
 
-- [ ] The route's cap is raised at the cap site, never on the blanket wrapper
+- [ ] The route's cap replaces the blanket `MaxBytesHandler`; the 1 MiB default never widens
 - [ ] The stored name is generated; the client's filename is data, never a path
 - [ ] The type is `http.DetectContentType`'s answer, checked against an exact allowlist
 - [ ] Downloads go through a handler, never a file server
@@ -363,8 +365,7 @@ boxes are tier 1.
 
 ## Running work outside a request — a ticker, or work a request starts and leaves
 
-`patterns/go-background-work.md` — the errgroup, the first tick, and the cancel before
-the second wait.
+`patterns/go-background-work.md` — the errgroup, the first tick, and the cancel.
 
 - [ ] A ticker runs under the `errgroup` tied to the signal context, never a bare `go func()`
 - [ ] It runs once before entering its ticker loop
@@ -401,9 +402,8 @@ the second wait.
 
 ## Adding an AI capability — a model that answers, summarises, extracts, or classifies
 
-`patterns/go-llm-adapter.md` — the port, the prompt in `domain`, refusals as sentinels,
-and the callback a streaming port takes. Load the `claude-api` skill for anything on the
-wire.
+`patterns/go-llm-adapter.md` — the port, and refusals as sentinels. Load the `claude-api`
+skill for anything on the wire.
 
 - [ ] The `claude-api` skill was loaded before the request was written
 - [ ] The prompt and the conversation shape live in `domain`
@@ -431,7 +431,7 @@ wire.
 `patterns/go-testing.md` — what to test, and what never to fake.
 
 - [ ] `go test -race -shuffle=on ./...` passes
-- [ ] Domain logic covered exhaustively (all rules/edge cases)
+- [ ] Every domain rule and edge case covered
 - [ ] Each handler: happy path + error paths, via `httptest` against real routes
 - [ ] Detached work is waited on, never slept on, and a `synctest` test proves the counter
 - [ ] No test sends a request off this machine — tier 1
@@ -479,7 +479,7 @@ gate.
 `patterns/go-performance.md` — GOMEMLIMIT, cache headers, version busting.
 
 - [ ] `GOMEMLIMIT` set by the deployment
-- [ ] Static assets served `immutable`, with a version-busting query string
+- [ ] Static assets served `immutable`, busted by `?v=`; fonts and manifest icons version by filename
 - [ ] The buster is that document's three-case reader, never a constant
 
 ## Shipping it

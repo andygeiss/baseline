@@ -248,7 +248,7 @@ keeps a `GLOSSARY.md` ([patterns/glossary.md](patterns/glossary.md)), whether a 
 a `-json` flag, whether there is a brand web font. Pick one, name it in `DESIGN.md` or
 the README, and stay consistent. No waiver needed — choosing is the rule.
 
-**When two rules collide,** the lower tier wins. Inside one tier, the more specific
+**When two rules collide,** tier 1 beats tier 2, and tier 2 beats tier 3. Inside one tier, the more specific
 document wins: a `patterns/` rule beats a `stack/` rule, which beats a `project-types/`
 table row. **A collision you cannot resolve that way is a defect in this repository,
 not a judgement call** — tell the user, pick the safer reading to keep moving, and fix
@@ -318,7 +318,7 @@ that is a file is the project's, below. What outlives a task has a home:
 
 | Field | Survives as |
 |---|---|
-| Job | The commit subject. `SPEC.md` too, if what the product does changed. |
+| Job | The commit subject, rewritten to [STYLE.md](STYLE.md)'s `type(scope): subject` rule: `refactor(httpclient): remove the unused retry option`. `SPEC.md` too, if what the product does changed. |
 | Why | The commit body. For a waived rule, the waiver entry's *why* field. |
 | Guardrails | Nothing, by default. One that proves permanent moves to the project README or, through the next-steps list, to this baseline. A parking-lot item goes on the next-steps list, and into the tracker if the project keeps one; a baseline gap is the last bullet of [SKILL.md](SKILL.md) *Handing the work back*. |
 | Done means | A test that fails when the end state stops holding. A deletion leaves nothing behind, on purpose. |
@@ -397,8 +397,9 @@ paragraph in two files is a status paragraph that goes stale in one of them.
   as its own commit. No bot updates dependencies and no server scans untouched code
   ([operations/ci.md](operations/ci.md)). This cycle does both jobs.
 - **Before tagging, walk the gate in [VERIFICATION.md](VERIFICATION.md),** all five
-  conditions, as written there. The gate has no override, and a release that skips the
-  reference is not a release.
+  conditions, as written there. Only the owner can ship a tag with the gate not met,
+  and [VERIFICATION.md](VERIFICATION.md) *The tag gate* records that decision and what
+  was not met. A release that skips the reference is not a release.
 - When updating a version: update `VERSIONS.md` first, then any stack document that
   references behavior of that version. The Go
   pin also sits on [stack/go.md](stack/go.md)'s stamp line and in the

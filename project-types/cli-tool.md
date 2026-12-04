@@ -42,15 +42,19 @@ each: the moment it fires, the document, and the boxes it will be checked agains
 it now to learn which moments fire which document, then open each document when you reach
 the thing it covers.
 
-Working on a tool that already follows this document? That file and the tool's
-`SPEC.md` are the only ones you need — everything above is a decision already made.
+Working on a tool that already follows this document? That file, the documents its
+fired sections name, and the tool's `SPEC.md` are all you need — everything above is a
+decision already made.
 
 ## Architecture defaults
 
 - **Layout:** for the common case — a module that ships exactly one binary — the
-  `main` package lives at the **module root** (wiring only, same size budget as
-  [patterns/go-project-layout.md](../patterns/go-project-layout.md)), all logic in
-  `internal/`. This makes the install path clean:
+  `main` package lives at the **module root**. Its `main.go` is wiring only, with the
+  size budget of [patterns/go-project-layout.md](../patterns/go-project-layout.md).
+  `run()`, its flag parsing, and the config parser sit beside it in package `main`
+  ([patterns/go-cli.md](../patterns/go-cli.md),
+  [patterns/go-config.md](../patterns/go-config.md)). Every other piece of logic lives
+  in `internal/`. This makes the install path clean:
   `go install github.com/andygeiss/<tool>@latest`. Use `cmd/<name>/` only when one
   module genuinely ships several binaries.
 - **The `run()` pattern.** `main` parses nothing and decides nothing: it builds a

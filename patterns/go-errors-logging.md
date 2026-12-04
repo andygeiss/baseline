@@ -10,7 +10,10 @@ below).
 1. **Wrap with context at every boundary crossing:**
    `fmt.Errorf("loading game %q: %w", id, err)` — lowercase, no "failed to" prefix
    stutter (the caller adds its own context; chains read as a story).
-2. **Sentinel errors** for conditions callers branch on live in `domain`:
+2. **Sentinel errors** for conditions callers branch on. A library exports them
+   from the package its callers import, never from `internal/`
+   ([project-types/library.md](../project-types/library.md)). In an application
+   they live in `domain`:
 
    ```go
    var ErrNotFound = errors.New("not found") // domain/errors.go

@@ -17,7 +17,7 @@ with a UI — from a todo list to a SaaS dashboard.
 | Markup | Semantic HTML | MUST. Forms and links are the API of the UI. |
 | Client-side JS | — | MUST NOT write any, but [patterns/wasm-client.md](../patterns/wasm-client.md)'s loader. htmx is the only script, but that pattern's two. |
 | Install (PWA) | Web app manifest + icons | MAY, per project. MUST NOT add a service worker — see [patterns/pwa.md](../patterns/pwa.md). |
-| Persistence | SQLite (`modernc.org/sqlite`) first | SHOULD. Postgres (`pgx`) only when concurrency/scale demands it. |
+| Persistence | SQLite (`modernc.org/sqlite`) | MUST. The one database; Postgres takes a tier-2 waiver. |
 | Sessions | `alexedwards/scs/v2`, server-side in SQLite | MUST when there are users. Cookie carries a random token only. |
 | CSRF | stdlib `http.CrossOriginProtection` | MUST. No token libraries. |
 | Security headers | One `secureHeaders` middleware | MUST. CSP, HSTS, nosniff, Referrer-Policy — one owner, see [patterns/security-headers.md](../patterns/security-headers.md). |

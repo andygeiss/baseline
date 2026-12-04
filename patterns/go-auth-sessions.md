@@ -96,14 +96,14 @@ MUST rules:
 
 1. **`RenewToken` on login and password change** — prevents session fixation.
    Logout calls `Destroy` (the flow above), which ends the session. **A password change
-   asks for the current password** — a route that checks a password, so rate limited
-   below — **and it ends the user's other sessions, as a reset ends all of them:** the
-   user row carries a counter, a session stores its value at login and at its own password
-   change, and *Machine tokens* rule 6's lookup finds no user under a session whose value
-   differs: the middleware signs it out, and a socket's re-check closes it. **Every
-   statement that sets a new password moves the counter, and every statement a password or a
-   reset link allowed names the value its request loaded** (`… WHERE id = ? AND
-   password_version = ?`): no row changed is a refusal.
+   asks for the current password** — rate limited below — **and it ends the user's other
+   sessions, as a reset ends all of them:** the user row carries a counter, a session
+   stores its value at login and at its own password change, and *Machine tokens* rule 6's
+   lookup finds no user under a session whose value differs: the middleware signs it out,
+   and a socket's re-check closes it. **Changing the address reset links go to asks for
+   the current password too. Every statement that sets a new password moves the counter,
+   and every statement a password or a reset link allowed names the value its request
+   loaded** (`… WHERE id = ? AND password_version = ?`): no row changed is a refusal.
 2. **No user enumeration.** Unknown email and wrong password return the identical
    message and take the same time: on unknown user, verify against a precomputed dummy
    hash anyway. Registration by email address answers a taken and a free address the
@@ -143,10 +143,9 @@ rate limited per client IP: a
 `map[string]*rate.Limiter` guarded by a mutex, e.g. `rate.NewLimiter(rate.Every(3*time.Second), 5)`,
 with a janitor evicting idle entries. Over limit → `429` with `Retry-After`.
 
-The map key is the client IP — an IPv6 address, after `Unmap`, cut to its /64
+The map key is the client IP after `Unmap`: whole if `addr.Is4()`, else its /64
 (`netip.PrefixFrom(addr, 64).Masked()`), because one subscriber holds all of it and is
-otherwise a new client on every guess. Getting the IP is one short function, because the
-deployment contract already did the hard part:
+otherwise a new client on every guess. Getting the IP is one short function:
 
 ```go
 // clientIP trusts X-Forwarded-For because nothing but the proxy can reach this

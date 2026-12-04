@@ -24,7 +24,7 @@ are ruled by `patterns/go-cli.md`, which is required reading.
 - [ ] Single static binary builds: `CGO_ENABLED=0 go build .` (or `./cmd/...` in a multi-binary module)
 - [ ] `main` package at module root — `cmd/<name>/` only when the module ships several binaries
 - [ ] Logic in `internal/`
-- [ ] The binary's name is free: `command -v <name>` finds nothing on a stock macOS and Linux box — a collision means the tool that runs is not the tool that was installed (`project-types/cli-tool.md`)
+- [ ] The binary's name is free: `command -v <name>` finds nothing on a stock macOS and Linux box, or another tool runs in its place (`project-types/cli-tool.md`)
 - [ ] `run(ctx, args, stdout, stderr)` pattern, plus a `stdin io.Reader` where the tool reads stdin
 - [ ] `os.Exit` in `main` only
 - [ ] Every failure of the work itself surfaces as `tool: <cause>` on stderr
@@ -33,7 +33,7 @@ are ruled by `patterns/go-cli.md`, which is required reading.
 - [ ] Interrupted runs exit non-zero
 - [ ] Partial work is safe: units of work atomic (temp file + rename, transaction) or reruns idempotent — tier 1
 - [ ] README links to this baseline
-- [ ] README shows the `go install` line + a 30-second usage example
+- [ ] README shows the `go install` line with its Go floor (`operations/cli-release.md`) + a 30-second usage example
 - [ ] Any waived rule recorded in the format `README.md` *Which rules can be waived* defines
 - [ ] `SPEC.md` at the repo root, shaped by `README.md` *The task brief*
 - **The brief:**
@@ -82,7 +82,7 @@ runners-up under *Avoid*.
 - [ ] A secret that holds a control character is refused where it is read (`patterns/go-cli.md` *Config precedence*)
 - **If the tool reads no environment variable:**
   - [ ] `-h` names every input — it is the whole contract
-- [ ] `.env` is gitignored, from the commit that added `run`'s recipe (`stack/makefile.md` rule 6) — tier 1
+- [ ] `.env` is gitignored, by the commit whose `Makefile` first loads it (`stack/makefile.md` rule 6) — tier 1
 - **If the repo has a `.env`:**
   - [ ] No gate reads it — `check`, `ci`, `test`
   - [ ] Nothing a user installs reads it — tier 1
@@ -139,9 +139,8 @@ the API is integrated.
 
 ## Adding an AI capability — a model that answers, summarises, extracts, or classifies
 
-`patterns/go-llm-adapter.md` — the port, the prompt in `domain`, refusals as sentinels. A
-tool holds its key differently: `patterns/go-config.md` §A CLI holds its secret
-differently.
+`patterns/go-llm-adapter.md` — the port, the prompt in `domain`, refusals as sentinels. The
+key: `patterns/go-config.md` §A CLI holds its secret differently.
 
 - [ ] The `claude-api` skill was loaded before the request was written
 - [ ] The prompt and conversation shape live in `domain`

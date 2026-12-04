@@ -80,7 +80,7 @@ no-pipeline rule of [go-performance.md](go-performance.md) holds.
 |---|---|---|
 | `icon-192.png` | 192×192 | Required by the install criteria. Transparent and unpadded, like the favicon. |
 | `icon-512.png` | 512×512 | Required too, and the source for splash screens and app lists. Transparent and unpadded. |
-| `icon-512-maskable.png` | 512×512 | Android's shaped icons; its own file, `"purpose": "maskable"`, never `"any maskable"` on a shared one. Opaque — pad with the light `--color-bg` (`#fbfcfd`), keeping artwork inside the safe zone, a centered circle of radius 40% of the width. |
+| `icon-512-maskable.png` | 512×512 | Android's shaped icons; its own file, `"purpose": "maskable"`, never `"any maskable"` on a shared one. Opaque — pad with the manifest's `background_color`, the light `--color-bg` converted (rule 3), keeping artwork inside the safe zone, a centered circle of radius 40% of the width. |
 | `apple-touch-icon.png` | 180×180 | iOS home screen, linked from the head rather than the manifest — Safari prefers the head link. Opaque; iOS paints transparency black. |
 
 ## The head lines
@@ -118,11 +118,12 @@ the stack holds htmx to.
    resolve against the manifest's URL under `/static/` — and an omitted `scope` defaults
    to `start_url` minus its filename — so either would scope the app to `/static/`. An
    omitted `id` ties the app's identity to `start_url` and moves it whenever that moves.
-3. **Manifest colors and the `theme-color` metas are conversions of `--color-bg`**, and
-   change with it in the same commit — the lockstep discipline of
-   [css-tokens.md](css-tokens.md) rule 7. Manifest colors are static sRGB, so `#fbfcfd`
-   and `#0f1216` are the light and dark `--color-bg` converted. A themed project, or one
-   on neumorphic whose ground moves ([css-surfaces.md](css-surfaces.md)), converts its own.
+3. **Manifest colors, the `theme-color` metas, and the maskable icon's pad are
+   conversions of `--color-bg`**, and change with it in the same commit — the lockstep
+   discipline of [css-tokens.md](css-tokens.md) rule 7. Manifest colors are static sRGB,
+   so `#fbfcfd` and `#0f1216` are the light and dark `--color-bg` converted. A themed
+   project, or one on neumorphic whose ground moves ([css-surfaces.md](css-surfaces.md)),
+   converts its own. A repadded maskable icon is renamed per rule 4.
 4. **Manifest icons version by filename.** The `immutable` cache is forever and a static
    manifest cannot call the `version` template function, so a changed `icon-*.png` is a
    renamed one (`icon-192-2.png`) shipped in the same commit as the manifest, and the new

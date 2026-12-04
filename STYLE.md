@@ -90,7 +90,8 @@ POST /games/{id}/rematch creates the new game and 303s into it.
 - **`!` marks a breaking change** (`feat!: drop the CSV export`). For a released module
   the type encodes the semver decision
   ([patterns/go-library.md](patterns/go-library.md)): `fix` is a patch, `feat` a minor,
-  `!` a major — `git log` answers the version question before tagging.
+  `!` a major, or a minor while the module is still v0 — `git log` answers the version
+  question before tagging.
 - **The body answers why**, after a blank line, when the subject alone does not — the
   same rule as Go source comments: the diff says what.
 - **No enforcement tooling.** commitlint and hooks check format, not sense; the reviewer
@@ -134,8 +135,10 @@ port "http": want a number from 0 to 65535
   the chain reads as one sentence
   ([patterns/go-errors-logging.md](patterns/go-errors-logging.md)).
 - **Quote the value you were given** with `%q`, so a stray space or an invisible
-  character shows up instead of hiding. A value that must not reach a log — a
-  secret, somebody's address — stays out of the message: an error ends up in one.
+  character shows up instead of hiding. Quote it only when it cannot hold what must not
+  reach a log — a secret, somebody's address: an error ends up in one. Code that cannot
+  tell, such as a library parsing what a person typed, names the part that failed
+  instead (`week 54: out of range`).
 - **Name the flag, file, or variable the reader has to change**, spelled the way they
   type it — `-tts-ref-text`, not "the reference text setting".
 - **Do not apologise, and do not explain the internals.** "Something went wrong" says

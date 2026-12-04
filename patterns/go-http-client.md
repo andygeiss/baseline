@@ -55,7 +55,7 @@ func NewClient(baseURL, key string) *Client {
   the default carries proxy support, HTTP/2, and sane dial timeouts that an
   empty struct silently drops.
 - **One transport, reused.** A transport per request defeats connection
-  pooling and leaks file descriptors under load, the costliest mistake here.
+  pooling and leaks file descriptors under load.
   The `Client` struct exists to make reuse the only convenient option.
 - **The package exposes domain methods, not HTTP.** `Forecast(ctx, city)
   (domain.Forecast, error)` — never a `*http.Response`. The rest of the app
@@ -81,19 +81,19 @@ are set by reading it.
 | Server | `WriteTimeout` | **above `ReadTimeout` + the budget** — its clock starts at the last header, so the body spends it |
 | Handler | `context.WithTimeout` | **the budget**: one owner per request path |
 | Outbound client | `http.Client.Timeout` | **at or above** the budget — the budget is what gives up |
-| Outbound transport | `ResponseHeaderTimeout` | **below** the client timeout — tells a silent server from a slow download |
+| Outbound transport | `ResponseHeaderTimeout` | **at or above** the budget too — below it, a slow answer is a retry |
 
 Get the order wrong and the failure is silent in both directions. **`WriteTimeout` below
 the budget** kills the connection while the handler works on: the client sees a truncated
-response, the handler logs a success, and nothing names a timeout. **A client timeout
+response, the handler logs a success, and nothing names a timeout. **A client or header timeout
 below the budget** makes "this dependency is slow" and "we gave up on it" the same event,
 so the retries spend the budget re-asking a dependency that was about to answer. The
 canonical 10 s and 30 s therefore ceiling the budget at 20 s, and past it the client gets
 no status line while `w.Write` returns nil: net/http flushes after the handler returns.
 
-**Raising the client timeout to meet the budget retires the retries on that path** — the
-trade, not an oversight. `Timeout` bounds one attempt, so once it reaches the budget the
-first attempt can use all of it and the context ends the work before a second starts.
+**Raising both timeouts to meet the budget retires the retries on that path** — the trade,
+not an oversight. Each bounds one attempt, so at the budget the first attempt can use all
+of it. A budget replaces the canonical 5 s and 10 s wherever they sit below it.
 
 **A handler that inherits only `r.Context()` has no deadline of its own** — it runs until
 the client disconnects. Fine for a millisecond query, wrong for anything that waits on
@@ -128,7 +128,7 @@ func (c *Client) Forecast(ctx context.Context, city string) (domain.Forecast, er
 
 	var out domain.Forecast
 	if err := json.UnmarshalRead(io.LimitReader(resp.Body, 1<<20), &out); err != nil {
-		return domain.Forecast{}, cmp.Or(ctx.Err(), errors.New("weather: decode forecast")) // the decoder's text quotes the answer
+		return domain.Forecast{}, fmt.Errorf("weather: decode forecast: %w", cmp.Or(ctx.Err(), errors.New("malformed answer"))) // the decoder's text quotes the answer
 	}
 	return out, nil
 }
@@ -266,7 +266,7 @@ local — flags, files, the database this binary owns
 
 A call at boot inverts who is allowed to be down: *their* outage becomes *your* process
 failing to start, and under a supervisor that restarts on failure it becomes a crash loop
-that outlives the outage. A running app with one broken feature is strictly better — the
+that outlives the outage. A running app with one broken feature is better — the
 rest works, `/healthz` still answers, and the failure is a log line instead of an incident.
 
 So fetch on first use, and keep the answer. Three fields on the adapter's `Client` — the
@@ -293,7 +293,7 @@ at `srv.URL`, and let the handler decide what to fail on.
 
 - **Count calls with `atomic.Int64`, never a plain `int`.** The handler runs on the
   server's goroutine and the assertions run on the test's, and `make check` runs `-race`.
-- Test the failure paths production will actually hit: a non-2xx status, a body that is
+- Test the failure paths production will hit: a non-2xx status, a body that is
   not the JSON you expected, and a context canceled mid-flight.
 - Timeout behavior belongs in `testing/synctest` rather than a real one-second wait.
   There the server is `httptest.NewTestServer`, which only its own `Client()`
