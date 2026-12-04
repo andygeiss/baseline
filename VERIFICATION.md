@@ -563,10 +563,13 @@ body says, and the reference carries them.
   4.0.1 (`17eca0e7`) the settle copies only `class`, `style`, `width` and `height` onto
   the new element, read in 4.0.2's `dist/htmx.js` (2026-11-21). Whether a focused field
   still comes back from a 422 empty is not checked in a browser; the setting stays.
+- **TinyGo behind upstream on 2026-12-04:** 0.45.0 shipped on 2026-12-01 and builds
+  Go 1.26 through 1.27. `VERSIONS.md` keeps 0.44.0 until 0.45.0 has built the
+  reference's module and its gates are green; it is not installed on the Mac yet.
 
 ### The reference, behind this corpus
 
-The reference follows `6e5f736`, the last commit that changes anything a project reads:
+The reference follows `f33cd46`, the last commit that changes anything a project reads:
 its `SPEC.md` pins that commit, and `make check`, `make ci` and `./verify.sh` exit 0
 against it (97 steps). Two things are behind, and condition 2 needs each settled:
 
