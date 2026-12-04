@@ -563,9 +563,6 @@ body says, and the reference carries them.
   4.0.1 (`17eca0e7`) the settle copies only `class`, `style`, `width` and `height` onto
   the new element, read in 4.0.2's `dist/htmx.js` (2026-11-21). Whether a focused field
   still comes back from a 422 empty is not checked in a browser; the setting stays.
-- **TinyGo behind upstream on 2026-12-04:** 0.45.0 shipped on 2026-12-01 and builds
-  Go 1.26 through 1.27. `VERSIONS.md` keeps 0.44.0 until 0.45.0 has built the
-  reference's module and its gates are green; it is not installed on the Mac yet.
 
 ### The reference, behind this corpus
 
