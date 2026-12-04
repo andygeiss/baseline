@@ -43,8 +43,8 @@ code. The order is dependency order.
 7. [patterns/security-headers.md](../patterns/security-headers.md) — the CSP and every other security header, in one place
 
 **A document is required only when it changes a decision you make before the first
-line of code.** Anything you can read at the moment you write the thing is a trigger
-section in the checklist — that is the difference, and it is what keeps this list short.
+line of code.** Anything you can read when you write the thing is a trigger section in
+the checklist, which keeps this list short.
 Security headers are the deliberate exception: the rule is tier 1, so it does not
 wait for an agent to notice a trigger.
 
@@ -55,8 +55,9 @@ one section each: the moment it fires, the document, and the boxes it will be ch
 against. Read it now to learn which moments fire which document, then open each document
 when you reach the thing it covers. Nothing there is optional when its trigger fires.
 
-Working on a project that already follows this document? That file and the project's
-`SPEC.md` are the only ones you need — everything above is a decision already made.
+Working on a project that already follows this document? That file, the documents
+its fired sections name, and the project's `SPEC.md` are all you need — everything above
+is a decision already made.
 
 ## Architecture defaults
 

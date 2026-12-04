@@ -88,18 +88,19 @@ Never skip to a leaf document without reading its parent.
 
 ## Waivers and conflicts
 
-Rules use RFC-2119 keywords, and almost every one is a MUST — so a MUST alone does not
-tell you what is load-bearing. Three tiers do, and every document in
-[patterns/](patterns/) and [stack/](stack/) stamps its own on the line under its title:
+Almost every rule here is a MUST, so a MUST alone does not tell you what is
+load-bearing. Three tiers do, and every document in [patterns/](patterns/) and
+[stack/](stack/) stamps its own on the line under its title:
 
 - **Tier 1, safety.** Never waived. There is no waiver form; there is a fix.
 - **Tier 2, shape.** Waived only on the record, in the project's own README.
 - **Tier 3, taste.** Chosen per project. Choosing is the rule, so no waiver is needed.
 
-**When two rules collide, the lower tier wins**; inside one tier, the more specific
-document wins (`patterns/` beats `stack/` beats a `project-types/` table row). A
-collision you cannot resolve that way is a defect in the baseline, not a judgement call
-— tell the user, pick the safer reading to keep moving, and say so.
+**When two rules collide, tier 1 beats tier 2, and tier 2 beats tier 3**; inside one
+tier, the more specific document wins (`patterns/` beats `stack/` beats a
+`project-types/` table row). A collision you cannot resolve that way is a defect in the
+baseline, not a judgement call — tell the user, pick the safer reading to keep moving,
+and say so.
 
 Before you actually skip a tier-2 rule or record a waiver, read *Which rules can be
 waived* in [README.md](README.md): it defines the tiers in full and gives the six fields

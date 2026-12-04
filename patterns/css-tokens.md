@@ -103,8 +103,8 @@ set above.
    change in the same commit; after a color change, re-measure the contrast
    floors `DESIGN.md` records.
    [design-system.md](design-system.md) defines the file. An installable
-   project's manifest colors and `theme-color` metas move with `--color-bg`
-   in the same commit as well ([pwa.md](pwa.md) rule 3).
+   project's manifest colors, `theme-color` metas, and maskable icon's pad
+   move with `--color-bg` in the same commit as well ([pwa.md](pwa.md) rule 3).
 
 ## Measured contrast (2026-08-12)
 

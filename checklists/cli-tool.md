@@ -28,7 +28,7 @@ are ruled by `patterns/go-cli.md`, which is required reading.
 - [ ] `run(ctx, args, stdout, stderr)` pattern, plus a `stdin io.Reader` where the tool reads stdin
 - [ ] `os.Exit` in `main` only
 - [ ] Every failure of the work itself surfaces as `tool: <cause>` on stderr
-- [ ] Ctrl-C/SIGTERM cancels the context
+- [ ] Ctrl-C/SIGTERM cancels the context; the second ends a tool that reads stdin or shuts down slowly: `go func() { <-ctx.Done(); stop() }()`
 - [ ] In-flight work finishes or rolls back
 - [ ] Interrupted runs exit non-zero
 - [ ] Partial work is safe: units of work atomic (temp file + rename, transaction) or reruns idempotent — tier 1
@@ -45,8 +45,7 @@ are ruled by `patterns/go-cli.md`, which is required reading.
 - [ ] stdout carries data only; diagnostics, progress, and usage go to stderr (`tool > out.txt 2>/dev/null` yields clean data)
 - [ ] Exit codes: 0 success, 1 failure, 2 usage error
 - [ ] `-h` prints usage and exits 0
-- [ ] `-h` documents every flag including its env var default
-- [ ] README shows the same
+- [ ] `-h` and the README document every flag and its env var default
 - [ ] `version` subcommand or `-version` flag reports via `debug.ReadBuildInfo` (correct under both `go install @tag` and checkout builds)
 - [ ] No prompts, no colors, no ANSI sequences
 - [ ] Destructive actions require an explicit `-force`-style flag — tier 1
@@ -206,5 +205,4 @@ interface.
 
 ## Fixing something measurably slow
 
-`patterns/go-performance.md` — and not before. No box: the rule is *don't*, and a rule
-nobody can be in the middle of violating has nothing to check at the end.
+`patterns/go-performance.md` — and not before. No box: the rule is *don't*.

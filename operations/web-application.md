@@ -130,9 +130,11 @@ they arrive as files. The parser that produces all of it is
 Every default MUST produce a working app on `127.0.0.1:8080` with an empty
 environment ([patterns/go-config.md](../patterns/go-config.md) rule 3). A
 deployment overrides what it must; it never needs to patch the binary.
-**A proxied deployment MUST set `BASE_URL` and `ENV=prod`.** `BASE_URL`'s default is
-the app's own listener, so leaving it unset mails links to `http://127.0.0.1:8080`.
-Left at `dev`, `ENV` sends the session cookie without `Secure`
+**A proxied deployment MUST set `BASE_URL` and `ENV=prod`.** The binary refuses
+`ENV=prod` without `BASE_URL` or without the `smtp-key` secret file
+([patterns/go-config.md](../patterns/go-config.md)). Under `dev`, an unset `BASE_URL`
+mails links to `http://127.0.0.1:8080`. Left at `dev`, `ENV` sends the session cookie
+without `Secure`
 ([patterns/go-auth-sessions.md](../patterns/go-auth-sessions.md)) and lets the log mail
 transport write every reset link to the production log
 ([patterns/go-email.md](../patterns/go-email.md)): both are tier 1.
@@ -140,8 +142,8 @@ transport write every reset link to the production log
 ## Backups
 
 **Answer this before launch: if the server disappears right now, what have you
-lost?** The database is one file on one machine, and so is any snapshot written
-beside it. [patterns/go-sqlite.md](../patterns/go-sqlite.md) has the three
+lost?** The database and any upload directory sit on one machine, and so does any
+snapshot written beside them. [patterns/go-sqlite.md](../patterns/go-sqlite.md) has the three
 legitimate answers and what each one costs. "I don't know" is not one of them.
 
 The answer decides what the deployment runs; the rehearsed restore is what

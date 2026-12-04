@@ -4,7 +4,7 @@
 
 One topic per section: **the moment it fires, the document that rules it, and what done
 looks like.** Read a section before you write the thing it covers; walk its boxes before
-you call the work complete. Paths are from the repository root.
+you call it done. Paths are from the repository root.
 
 Every unchecked box is either fixed or waived on the record — the format is in `README.md`
 *Which rules can be waived*. **Tier 1 is decided by what a rule protects, not by which
@@ -33,7 +33,7 @@ so. No waiver for any of those; there is a fix.
 - [ ] Every form control labeled
 - [ ] Keyboard-only walkthrough succeeds
 - [ ] Focus visible
-- [ ] `lang` set
+- [ ] `lang` names the page's language
 - [ ] README links to this baseline
 - [ ] Any waived rule recorded in `README.md`'s six-field waiver format
 - [ ] `SPEC.md` at the repo root, shaped by `README.md` *The task brief*
@@ -78,7 +78,7 @@ required reading, not a trigger.
 - [ ] A secret arrives as a file, never as a flag value or an environment variable — tier 1
 - [ ] A secret is its own type, and `Config.LogValue` allowlists the safe fields — tier 1
 - [ ] `BASE_URL` and the sender address are checked at boot (rules 8 and 9) — tier 1
-- [ ] `.env` is gitignored, from the commit that added `run`'s recipe (`stack/makefile.md` rule 6) — tier 1
+- [ ] `.env` is gitignored, by the commit whose `Makefile` first loads it (`stack/makefile.md` rule 6) — tier 1
 - **If the repo has a `.env`:**
   - [ ] No gate reads it — `check`, `ci`, `test`
   - [ ] Production never uses it — tier 1
@@ -220,7 +220,7 @@ the tokens layer and dark mode.
 - [ ] Migrations applied at boot inside a transaction
 - [ ] No migration drops a table a foreign key names (`patterns/go-data-deletion.md` rule 6) — tier 1
 - [ ] `newTestDB` fails a test that leaves a pool in use (rule 8) — tier 1
-- [ ] The off-box question is answered on purpose, with the matching row running
+- [ ] The off-box question is answered on purpose, upload directory included, with the matching row running
 - [ ] Snapshots the binary writes are pruned to the number the README names (`patterns/go-data-deletion.md`)
 - [ ] **The restore rehearsed once**
 
@@ -235,8 +235,9 @@ the tokens layer and dark mode.
   - [ ] `Destroy` on logout
 - [ ] The token is hashed in the store, which keeps its two MUSTs
 - [ ] A password change asks for the current one, and ends and writes as *Login / logout flow* rule 1 says
+- [ ] Changing where reset links go asks for the password; its write names the counter
 - [ ] A reset keeps every condition of *Password reset*
-- [ ] Auth endpoints rate limited per client IP, IPv6 by its /64
+- [ ] Auth endpoints rate limited per client IP after `Unmap`, IPv6 by its /64
 - [ ] No enumeration: login, reset, and registration by email
 - [ ] Passwords (if any) hashed with argon2id (OWASP params, PHC-encoded)
 
@@ -342,7 +343,7 @@ boxes are tier 1.
 - [ ] Both scripts load deferred in `<head>`, on the module's page only
 - [ ] A link or form whose answer is that page carries `hx-boost="false"`
 - [ ] The module stops once its canvas leaves the document, closes its socket on `pagehide`, and reloads on a persisted `pageshow`
-- [ ] CSP adds `script-src 'self' 'wasm-unsafe-eval'` and nothing more — `patterns/security-headers.md`
+- [ ] CSP adds `script-src 'self' 'wasm-unsafe-eval'` and nothing more
 - [ ] Every recipe that runs `tinygo` names its version and `wasm-opt`'s, and refuses another
 - [ ] A test recomputes each module's input digest and holds its `.build` to the Makefile
 - [ ] `check` vets the browser packages under `GOOS=js GOARCH=wasm` and TinyGo's tags, failing closed on an empty list
@@ -383,7 +384,7 @@ boxes are tier 1.
 - [ ] The adapter sits in its own package
 - [ ] It defines no port of its own
 - [ ] It exposes domain methods instead of `*http.Response`
-- [ ] It imports `internal/domain` and nothing else of yours — `go list -deps` proves it
+- [ ] It imports `internal/domain` and nothing else of yours
 - [ ] Every port has a hand-written fake, never a mock
 - [ ] Tests assert the outcome, not call counts or call order
 
@@ -398,12 +399,11 @@ boxes are tier 1.
 - **The timeout ladder holds:**
   - [ ] Any handler that waits on another system sets its own `context.WithTimeout` — the budget
   - [ ] `WriteTimeout` sits above `ReadTimeout` plus the budget
-  - [ ] Every outbound client timeout sits at or above the budget
+  - [ ] Every outbound `Client.Timeout` and `ResponseHeaderTimeout` sits at or above the budget
 
 ## Adding an AI capability — a model that answers, summarises, extracts, or classifies
 
-`patterns/go-llm-adapter.md` — the port, and refusals as sentinels. Load the `claude-api`
-skill for anything on the wire.
+`patterns/go-llm-adapter.md` — the port, and refusals as sentinels.
 
 - [ ] The `claude-api` skill was loaded before the request was written
 - [ ] The prompt and the conversation shape live in `domain`
@@ -442,7 +442,7 @@ skill for anything on the wire.
 
 - [ ] Manifest, all four icons, and head lines in place
 - [ ] `.webmanifest` MIME registered at boot
-- [ ] Manifest colors and `theme-color` metas are the current `--color-bg`, converted
+- [ ] Manifest colors, `theme-color` metas, and the maskable icon's pad are the current `--color-bg`, converted
 
 ## Building anything a browser allows only over HTTPS — camera, microphone, geolocation, notifications, passkeys, install — or trying the app on a phone
 
@@ -456,8 +456,7 @@ skill for anything on the wire.
 
 ## Setting up the repo's commands or CI
 
-`stack/makefile.md`, then `operations/ci.md` — there is no CI server; the Makefile is the
-gate.
+`stack/makefile.md`, then `operations/ci.md` — the Makefile is the gate.
 
 - [ ] `Makefile` at the repo root is `stack/makefile.md`'s, differing only as its rules 1, 3 and 5 allow
 - [ ] Targets alphabetical
@@ -486,19 +485,19 @@ gate.
 
 `operations/web-application.md` — the deployment contract.
 
-- **The binary satisfies every line of the contract:**
+- **The binary meets the contract:**
   - [ ] Two listeners
   - [ ] stdout logs
   - [ ] SIGTERM shutdown
   - [ ] State under `DATABASE_URL`
   - [ ] Secrets from `CREDENTIALS_DIRECTORY`
 - [ ] It starts with an empty environment on `127.0.0.1:8080`
-- **The version is visible in `/healthz` and the boot log** (`debug.ReadBuildInfo`):
-  - [ ] It appears in both places
+- **The version** (`debug.ReadBuildInfo`):
+  - [ ] It appears in `/healthz` and the boot log
   - [ ] It is the git tag, not the commit id or the per-boot id
   - [ ] Not a pseudo-version off an older major — past v1 the module path carries `/vN`
 - **In front of the app:**
-  - [ ] TLS terminates in front of the app
+  - [ ] TLS terminates there
   - [ ] The app is reachable from nothing else
   - [ ] The proxy writes its own `X-Forwarded-For`
 - [ ] Deployed and rolled back at least once by the operations runbook

@@ -16,7 +16,7 @@ ceremony while it is a single package:
 mylib/
 ├── example_test.go   ← Example functions (package mylib_test)
 ├── go.mod
-├── LICENSE           ← MIT unless there is a reason otherwise
+├── LICENSE           ← public repo: MIT unless there is a reason otherwise
 ├── Makefile          ← stack/makefile.md with its rule-5 library adjustments
 ├── mylib.go
 ├── mylib_test.go     ← package mylib_test: the consumer's view (go-testing.md)

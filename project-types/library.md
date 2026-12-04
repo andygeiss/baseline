@@ -45,8 +45,9 @@ the moment it fires, the document, and the boxes it will be checked against. Rea
 to learn which moments fire which document, then open each document when you reach the
 thing it covers.
 
-Working on a library that already follows this document? That file and the library's
-`SPEC.md` are the only ones you need — everything above is a decision already made.
+Working on a library that already follows this document? That file, the documents its
+fired sections name, and the library's `SPEC.md` are all you need — everything above is a
+decision already made.
 
 ## API design rules
 
@@ -104,8 +105,8 @@ Working on a library that already follows this document? That file and the libra
   usable without private access.
 - White-box tests (`package foo`) only for internals genuinely unreachable from
   the public surface.
-- Parsers and anything consuming untrusted bytes get a fuzz test (`go test -fuzz`
-  locally; the seed corpus runs in a plain `go test`).
+- Every parser, and any function taking untrusted input, gets a fuzz test
+  (`go test -fuzz` locally; the seed corpus runs in a plain `go test`).
 
 ## Definition of done
 

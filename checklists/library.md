@@ -9,8 +9,8 @@ rules something no milestone can verify. Paths are from the repository root.
 
 Every unchecked box is either fixed or waived on the record — the waiver format lives in
 `README.md` under *Which rules can be waived*. A tier-1 box says so itself, and has
-no waiver; there is a fix. After v1.0.0 the compatibility promises are a promise to every consumer, not a
-preference.
+no waiver; there is a fix. After v1.0.0 the compatibility boxes are a promise to every
+consumer.
 
 ## Every library
 
@@ -21,12 +21,12 @@ layout, doc comments, and release mechanics by `patterns/go-library.md`; the por
 ### Justification
 
 - [ ] A second project actually imports (or is about to import) this — extracted, not invented
-- [ ] `LICENSE` file present
+- [ ] `LICENSE` file present (public repo)
 
 ### Stack compliance
 
 - [ ] `go.mod` says `go 1.27`, matching `VERSIONS.md`, and has no `toolchain` line
-- [ ] Zero third-party dependencies, or each one justified in the README
+- [ ] Zero third-party dependencies, or each one waived
 - [ ] No `main` package
 - [ ] No embedded assets
 - [ ] No logging — errors are returned, not printed
@@ -98,7 +98,7 @@ reads.
 - [ ] Exported API tested from `package foo_test` (consumer's view)
 - [ ] Edge cases and error paths covered exhaustively
 - [ ] No test sends a request off this machine — tier 1
-- [ ] Fuzz test + seed corpus for any parser of untrusted input
+- [ ] Fuzz test + seed corpus for every parser and any function taking untrusted input
 
 ## Setting up the repo's commands or CI
 
@@ -117,6 +117,9 @@ gate.
   - [ ] `GOOS=<os> go vet ./...` passed for each such OS before the push — for `//go:build unix`, each Unix the library claims, Linux at least, each with a `GOARCH` (`operations/ci.md`)
 - **If a file carries a custom build tag, not a GOOS/GOARCH (`//go:build <tag>`, but not `ignore` or `unix`):**
   - [ ] `check` has a `go vet -tags <tag> ./...` line for each tag set (TinyGo's: `$(WASM_TAGS)`, `stack/makefile.md` rule 1)
+- **If a recipe loads `.env` (`stack/makefile.md` rule 6):**
+  - [ ] `.env` is gitignored, by the commit whose `Makefile` first loads it — tier 1
+  - [ ] No gate reads it — `check`, `ci`, `test`
 - **If a recipe runs a tool whose output is committed or flashed (generated code, a module) — not `go build`, not a formatter:**
   - [ ] It names an exact version, never `@latest`, and every recipe running it as an installed binary checks that version first; a `go run …@$(V)` line is its own check
 

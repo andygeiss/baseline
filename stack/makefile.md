@@ -2,9 +2,9 @@
 
 **Tier 2** (shape — waived only on the record) · Last verified: 2026-11-10
 
-**Two of rule 6's four limits are tier 1 and never waived:** `.env` is gitignored in the
-same commit that adds the recipe, and production never uses it. A committed `.env` leaks
-a secret permanently.
+**Two of rule 6's four limits are tier 1 and never waived:** `.env` is gitignored by the
+commit whose `Makefile` first loads it, and production never uses it. A committed `.env`
+leaks a secret permanently.
 
 Every project ships one `Makefile` at the repository root, and it is the only command
 surface: `make` runs every gate, `make ci` runs them against the commit, `make test`
@@ -194,7 +194,8 @@ test:
      binary's own missing-configuration message
      ([patterns/go-config.md](../patterns/go-config.md) rule 1) rather than on
      a shell error about a missing file.
-   - **`.env` is in `.gitignore`, in the same commit that adds this recipe.**
+   - **`.env` is in `.gitignore`, by the commit whose `Makefile` first loads it** —
+     with `run`'s recipe or another target's, so a library without `run` is bound too.
      A committed `.env` holding a secret is the anti-pattern go-config.md bans;
      being uncommitted is exactly what makes the file allowed to hold one.
    - **Production never uses it.** Deployments pass secrets as files

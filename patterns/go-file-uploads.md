@@ -15,9 +15,9 @@ every other box in the checklist.
 
 ## Taking the bytes
 
-The route raises its own cap at the cap site — never by widening the blanket 1 MiB, which
-cannot be raised downstream ([go-http-server.md](go-http-server.md) rule 6). In the
-middleware, before delegating to the mux:
+An outer cap cannot be raised downstream ([go-http-server.md](go-http-server.md) rule 6),
+so this middleware line **replaces** `http.MaxBytesHandler(mux, 1<<20)`, never sits beside
+it, and every other route keeps 1 MiB:
 `limit := int64(1<<20); if r.URL.Path == "/upload" { limit = 32<<20 }; r.Body = http.MaxBytesReader(w, r.Body, limit)`.
 
 **`ReadTimeout` is the other half of the cap.** The whole body must arrive inside the

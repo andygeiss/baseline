@@ -137,27 +137,31 @@ subcommand:
 
 ```go
 tokenFile := fs.String("token-file", os.Getenv("MYTOOL_TOKEN_FILE"),
-	"file holding the API token (env MYTOOL_TOKEN_FILE; MYTOOL_TOKEN also works)")
+	"file holding the API token (env MYTOOL_TOKEN_FILE; MYTOOL_TOKEN works too, and every child process can read it)")
 ```
 
 And reading it is its own function, so every subcommand gets the same
-precedence:
+precedence. A bad token is a configuration error, so `token` prints one line and
+returns `errUsage`: the tool exits 2, as [go-config.md](go-config.md) rule 1 asks.
+The subcommand calls it right after parsing its flags, before any work starts:
 
 ```go
 // token prefers the file, because $MYTOOL_TOKEN leaks into every child process.
 // Secret is go-config.md's type: a -v line that prints the config prints REDACTED.
-func token(path string) (Secret, error) {
+func token(path string, stderr io.Writer) (Secret, error) {
 	s := os.Getenv("MYTOOL_TOKEN")
 	if path != "" {
 		b, err := os.ReadFile(path)
 		if err != nil {
-			return "", fmt.Errorf("read token file: %w", err)
+			fmt.Fprintf(stderr, "mytool: read token file: %v\n", err)
+			return "", errUsage
 		}
 		s = string(b)
 	}
 	s = strings.TrimSpace(s) // a file usually ends in a newline
 	if strings.ContainsFunc(s, unicode.IsControl) {
-		return "", errors.New("the token holds a control character")
+		fmt.Fprintln(stderr, "mytool: the token holds a control character")
+		return "", errUsage
 	}
 	return Secret(s), nil
 }

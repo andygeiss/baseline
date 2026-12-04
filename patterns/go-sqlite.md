@@ -117,15 +117,16 @@ Forward-only, embedded, applied at boot. No migration framework:
 
 **The question every project MUST answer before launch: if the server disappears
 right now, what have you lost?** The database is one file on one machine, and so
-is any snapshot written beside it. A dead disk takes both in the same second.
+is any snapshot written beside it, and so is any upload directory
+([go-file-uploads.md](go-file-uploads.md)). A dead disk takes them all in the same second.
 
 Three answers are legitimate — "I don't know" is not:
 
 | Answer | What you run | Recovery point |
 |---|---|---|
 | **"Nothing that matters."** The data rebuilds from somewhere else, or nobody would miss it. | Nothing. Record the decision in the README so the next person sees a choice, not an oversight. | — |
-| **"Up to a day."** | `VACUUM INTO` on a timer, **plus** a second mechanism that copies the snapshot off the machine. | The last snapshot that left the box |
-| **"Seconds."** Anything users create and expect to find again. | Continuous replication of the WAL to storage somewhere else. The deployment provides it; the operations repository has the runbook. | Seconds |
+| **"Up to a day."** | `VACUUM INTO` on a timer, **plus** a second mechanism that copies the snapshot, and any upload directory, off the machine. | The last snapshot that left the box |
+| **"Seconds."** Anything users create and expect to find again. | Continuous replication of the WAL to storage somewhere else. The deployment provides it; the operations repository has the runbook. The WAL holds no upload directory: the project copies one off the machine just as often. | Seconds |
 
 `VACUUM INTO` gives a consistent snapshot, and in WAL mode it blocks no writer:
 

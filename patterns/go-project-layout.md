@@ -34,7 +34,7 @@ project/
     │   ├── css/app.css
     │   ├── favicon.svg
     │   └── js/htmx.min.js   ← vendored, the only JS (but wasm-client.md's two)
-    └── templates/           ← html/template files (see htmx-server-rendering.md)
+    └── templates/           ← html/template files (htmx-server-rendering.md)
         ├── <feature>.html
         └── layout.html
 ```
@@ -54,7 +54,7 @@ project/
    import outside its allowed list — or, for a browser build, run under
    `GOOS=js GOARCH=wasm` with `-tags` set to `WASM_TAGS` (the tags the `.build`
    records), on any import in its denied list ([wasm-client.md](wasm-client.md) rule 4).
-   `go.mod` cannot say this, because it is one per module. The package keeps its own tests and `Example`; it stays
+   `go.mod` cannot say this: it is one per module. The package keeps its own tests and `Example`; it stays
    in `internal/` until rule 2's second project arrives.
 4. **Group by feature, not by kind.** `internal/app/game.go` with its handlers,
    not `internal/handlers/` + `internal/services/` + `internal/models/` mirrors.
@@ -74,11 +74,11 @@ var StaticFS embed.FS
    once at wiring time with `fs.Sub(StaticFS, "web")` (fail the boot on error) so
    `/static/css/app.css` resolves inside the sub-FS as `static/css/app.css` and
    `http.FileServerFS` works without a `StripPrefix`.
-   The deliverable is a single static binary; `CGO_ENABLED=0 go build ./cmd/server`
+   The deliverable is a single static binary; `CGO_ENABLED=0 go build -o /dev/null ./cmd/server`
    must suffice.
 6. **Config via flags + environment,** stdlib `flag` only, with env vars as defaults:
    `HOST`, `PORT`, `BASE_URL`, `DATABASE_URL`, `LOG_LEVEL` (full contract in
    [operations/web-application.md](../operations/web-application.md); the struct,
    parser, and validation in [go-config.md](go-config.md)). The `Config` type and
    its parser sit in the `main` package — `internal/` never reads the environment.
-   No config files until genuinely needed.
+   No config files until needed.
