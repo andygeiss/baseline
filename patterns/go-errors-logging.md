@@ -1,6 +1,6 @@
 # Pattern: Errors & Logging (Go)
 
-**Tier 2** (shape — waived only on the record) · Last verified: 2026-09-05
+**Tier 2** (shape — waived only on the record) · Last verified: 2026-12-04
 
 **One rule here is tier 1 and never waived:** what never reaches a log (*Never log*,
 below).

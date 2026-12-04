@@ -192,32 +192,115 @@ not count.
 
 ### Unread, or read and never passed
 
-The run of 2026-12-04 read 28 documents whole at `74c8f92`, one reviewer each, with a
-second reader trying to refute every high and medium; it refuted none. It also built
-a library, a CLI and a web application from the documents alone, and each build's
-`make check` and `make ci` exited 0. **`operations/ci.md` came back with nothing high or
-medium, is unchanged since, and carries its date.** So did
-`patterns/go-project-layout.md`, until `94cf437` changed it. The nine that pass 4 of
-2026-11-10 cleared keep their date, but for `patterns/go-sqlite.md`, which `6e5f736`
-and `94cf437` changed.
+The run of 2026-12-04 read 28 documents whole at `74c8f92`; its fixes went in at
+`c2d6734`, `3a1ad4f` and `94cf437`, on four decisions Andy made that day: a break while
+v0 is a minor, Postgres no longer offered, and the freeze on
+`patterns/go-auth-sessions.md` lifted for the address a reset link goes to and the
+rate-limit key. **A re-read the same day read the 30 documents those commits changed,
+whole, at `bbc0cbe`,** one reviewer each and a second reader on every high and medium,
+which refuted none, and built a library, a CLI and a web application from the documents
+alone: each build's `make check` and `make ci` exited 0.
 
-**Its two highs and its 45 mediums are fixed, and nobody has read the fixes:** the
-highs in `c2d6734`, the mediums in `3a1ad4f`, and what the other documents needed to
-agree with them in `94cf437`. Andy decided four things on 2026-12-04 that these carry:
-a break while v0 is a minor; Postgres is no longer offered; and the freeze on
-`patterns/go-auth-sessions.md` lifted for two changes, the address a reset link goes to
-and the rate-limit key. **Every document those commits touch is unread from them on:**
-`git diff --name-only 74c8f92 94cf437` names them, 30 but this file, and each date
-certifies the text before.
+**Eight documents carry 2026-12-04:** `operations/ci.md` from the first read, and
+`patterns/css-typography.md`, `go-errors-logging.md`, `pwa.md`, `go-sqlite.md`,
+`wasm-client.md` and `stack/go.md` from the re-read. The nine that pass 4 of 2026-11-10
+cleared keep their date, but for `go-sqlite.md`, which now carries this one.
+
+**The re-read found one high, fixed in `40a2a9e` and unread since:** the `ENV=prod` rule had
+no box and no place in the README's tier-1 list; `checklists/web-application.md` and the
+README now carry both. **Every other document the re-read covered stays here,** its
+mediums under *Known* below: the README, this file, `SKILL.md`, `STYLE.md`,
+`VERSIONS.md`, the three project types, the three checklists,
+`operations/web-application.md`, `stack/html.md`, `stack/makefile.md`, and
+`patterns/css-tokens.md`, `go-auth-sessions.md`, `go-cli.md`, `go-config.md`,
+`go-data-deletion.md`, `go-file-uploads.md`, `go-http-client.md`, `go-library.md`,
+`go-performance.md` and `go-project-layout.md`. Each pass that fixed mediums found about
+as many new ones in the fixes: the run 45, the re-read 45.
 
 ### Known, not fixed
 
+- **Mediums found by the re-read of 2026-12-04,** 45 new, each confirmed by a second
+  reader, by the document they sit in. Its findings, lows included, with evidence, wait
+  for the next release page, off the tree in the maintainer's
+  `~/.local/share/baseline-review/2026-12-04-bbc0cbe.json`, beside the first read's.
+  - `README.md`: the waiver example has a tier-2 waiver change the tier-1 CSP.
+  - `SKILL.md`: the test for a baseline project fails for every CLI tool and every
+    library, but step 1 then sends them to their checklists.
+  - `STYLE.md`: for a CLI still at v0, STYLE.md makes a breaking change a minor bump,
+    but operations/cli-release.md makes it a major.
+  - `VERIFICATION.md`: the reference section is stale: c2d6734 is not the last commit a
+    project reads, and the reset-address rule now in the corpus is missing from the
+    'behind' list; stack/htmx.md and patterns/htmx-live-updates.md were read and did not
+    pass, yet dropped off Unread; the DATABASE_URL-is-logged medium was dropped, but
+    Postgres is still reachable by waiver; the go.mod decision names go 1.27.3, which is
+    below the current security floor of 1.27.4.
+  - `VERSIONS.md`: go patch policy says both 'never ahead of this row' and 'always the
+    latest patch', and the corpus's recipes run the exact pin.
+  - `checklists/cli-tool.md`: since 94cf437 the name box can be read as letting the name
+    collide; the CLI's storage section drops the backup question go-sqlite.md asks every
+    project.
+  - `checklists/library.md`: A GOARCH-specific file (_amd64.go, //go:build amd64) is
+    vetted by no box and no gate; the v1 compatibility box is narrower than the release
+    rule it stands for; API-contract boxes differ from project-types/library.md *API
+    design rules*, which no lead line names; the .env group leaves out the tier-1
+    'production never uses it' limit, and fires on a narrower condition than its
+    siblings; the Makefile box fixes .PHONY to four names, but rule 3 lets a library add
+    targets; no trigger fires STYLE.md's error-message rules for a library, and the
+    prompt box sits under a heading that names no prompt; the library README must link
+    to 'this baseline', and no document a project reads gives its address.
+  - `checklists/web-application.md`: the box checks one function, and the rule bans
+    reading the environment at all; no box checks machine-token rule 5's human label,
+    last_used_at, or unique index.
+  - `operations/cli-release.md`: GOPRIVATE alone does not make the private release check
+    run when GONOSUMDB or GONOPROXY is already set.
+  - `operations/web-application.md`: the deployment contract asks for no stop grace, but
+    the binary's shutdown needs more than 10 s.
+  - `patterns/css-tokens.md`: rule 1's retheme recipe changes error's hue too, which
+    design-system.md rule 4 forbids.
+  - `patterns/go-auth-sessions.md`: the new address-change route has no no-enumeration
+    rule, so it shows whether an address has an account; A reset link already mailed to
+    the old address still works after the address changes; the tier-1 address-change
+    rule is named in neither the document's header nor the README's tier-1 list; at the
+    worst reading, a rehash at sign-in moves the counter and signs the user out.
+  - `patterns/go-cli.md`: with neither -token-file nor MYTOOL_TOKEN set, the canonical
+    token() silently returns an empty secret, which the prose forbids, and the canonical
+    test relies on it; the child-process secret rule's non-command-line half (never
+    os.Setenv; a file only the user can read) meets the README tier-1 test, is not
+    placed tier 1 by the header, and no box checks it; go-cli.md still assumes a CLI
+    that serves, which cli-tool.md rules out.
+  - `patterns/go-config.md`: unprefixed HOST and ENV clash with shell variables on the
+    developer's machine.
+  - `patterns/go-data-deletion.md`: A table holding a person's data through one of their
+    rows (a grandchild) is reached by no rule, no box and no test when it has no
+    REFERENCES clause.
+  - `patterns/go-file-uploads.md`: the header puts *Where the bytes live* in tier 2, but
+    its Backups row loses data, and go-http-server.md calls the whole document tier 1;
+    the temp-file-and-rename write never calls Sync, so a crash can leave a committed
+    row over a zero-length file; the upload's longer time is prescribed as a server-wide
+    timeout, which widens every route.
+  - `patterns/go-http-client.md`: when Client.Timeout fires during the body read, the
+    error says the answer was malformed.
+  - `patterns/go-library.md`: the /v2 move lists go.mod, tests and examples, and leaves
+    out the README's install line and example.
+  - `patterns/go-performance.md`: GOMEMLIMIT is said to prevent OOM kills; upstream says
+    it is a soft limit and must not be used for that; the pprof command's unquoted URL
+    does not run in zsh, macOS's default shell; the release-build command drops an
+    unignored ./server binary into the repo root, contradicting go-project-layout.md
+    rule 5 and makefile's -o bin/.
+  - `project-types/library.md`: who declares an accepted interface: library.md forbids
+    it, while stack/go.md and go-ports-adapters.md give the job to the library; the v1
+    promise is worded two ways: 'can observe' here, 'rely on' in go-library.md.
+  - `project-types/web-application.md`: the app is said not to need the proxy to be
+    correct, but its tier-1 rate limiter does need it; postgres 'takes a tier-2 waiver'
+    here, but stack/go.md, the checklist and the collision order let a one-line README
+    justification do.
+  - `stack/html.md`: two documents give different rules for announcing a status update,
+    and html.md says the flash's method cannot work.
+  - `stack/makefile.md`: the format gate passes when gofmt cannot parse a file.
 - **Left by the run of 2026-12-04:** whether the 2.5× bound between a font's largest
-  and smallest size in `patterns/css-typography.md` becomes a rule with a box, which
-  would add one; that document now states it only as a cited fact. A decision, below.
-  The run's findings, lows included, with evidence, wait for the next release page, off
-  the tree in the maintainer's `~/.local/share/baseline-review/2026-12-04-74c8f92.json`.
-- **Closed, unread: the address a reset link is mailed to.** The high of 2026-11-10,
+  and smallest size in `patterns/css-typography.md` becomes a rule with a box. A
+  decision, below.
+- **Closed, read once: the address a reset link is mailed to.** The high of 2026-11-10,
   which held the next tag: a session or a token alone could set it. Andy lifted the
   freeze on 2026-12-04, and `3a1ad4f` makes changing it ask for the current password,
   its write naming the counter (`patterns/go-auth-sessions.md` rule 1).
@@ -524,9 +607,9 @@ certifies the text before.
 
 ### The reference, behind this corpus
 
-The reference follows `c2d6734`, the last commit that changes anything a project reads:
+The reference follows `40a2a9e`, the last commit that changes anything a project reads:
 its `SPEC.md` pins that commit, and `make check`, `make ci` and `./verify.sh` exit 0
-against it (97 steps). Two things are behind, and condition 2 needs each settled:
+against it (98 steps). Two things are behind, and condition 2 needs each settled:
 
 - **Attachments are blobs under a 3 MiB cap.** `patterns/go-file-uploads.md` keeps a
   blob for what fits the blanket 1 MiB cap since `768e460`. The reference's README lists

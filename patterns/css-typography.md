@@ -1,6 +1,6 @@
 # Pattern: CSS Typography (Type Scale, Self-Hosted Fonts)
 
-**Tier 2** (shape — waived only on the record) · Last verified: 2026-09-05
+**Tier 2** (shape — waived only on the record) · Last verified: 2026-12-04
 
 One thing here is tier 3, chosen per project: **whether there is a brand web font at
 all.** How it is then self-hosted is not a choice.

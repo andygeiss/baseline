@@ -1,6 +1,6 @@
 # Pattern: WebAssembly Client
 
-**Tier 2** (shape — waived only on the record) · Last verified: 2026-10-31
+**Tier 2** (shape — waived only on the record) · Last verified: 2026-12-04
 
 **Rules 5 and 6 are tier 1 and never waived, and so are the parts rules 7 and 8 mark:**
 the `Origin` check at the handshake, what the socket may never make or change and the
