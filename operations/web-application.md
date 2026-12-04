@@ -123,15 +123,19 @@ they arrive as files. The parser that produces all of it is
 | `DATABASE_URL` | SQLite file path | `app.db` |
 | `LOG_LEVEL` | slog level | `info` |
 | `MAIL_FROM` | sender address on outgoing mail | `no-reply@localhost` |
-| `ENV` | `dev` / `prod` (text vs JSON logs) | `dev` |
+| `ENV` | `dev` / `prod`: JSON logs, the `Secure` cookie, the log mail transport refused | `dev` |
 | `GOMEMLIMIT` | runtime memory limit | unset |
 | `CREDENTIALS_DIRECTORY` | directory holding secret files | unset (no secrets in dev) |
 
 Every default MUST produce a working app on `127.0.0.1:8080` with an empty
 environment ([patterns/go-config.md](../patterns/go-config.md) rule 3). A
 deployment overrides what it must; it never needs to patch the binary.
-**`BASE_URL` is the one a proxied deployment MUST set:** its default is the
-app's own listener, so leaving it unset mails links to `http://127.0.0.1:8080`.
+**A proxied deployment MUST set `BASE_URL` and `ENV=prod`.** `BASE_URL`'s default is
+the app's own listener, so leaving it unset mails links to `http://127.0.0.1:8080`.
+Left at `dev`, `ENV` sends the session cookie without `Secure`
+([patterns/go-auth-sessions.md](../patterns/go-auth-sessions.md)) and lets the log mail
+transport write every reset link to the production log
+([patterns/go-email.md](../patterns/go-email.md)): both are tier 1.
 
 ## Backups
 

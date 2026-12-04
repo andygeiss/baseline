@@ -82,10 +82,10 @@ The rules behind it — all MUST:
    schema and the error where it happened. The store maps that failure — extended code
    1811, not the 787 a plain foreign-key failure carries — to a sentinel
    like any other ([go-errors-logging.md](go-errors-logging.md)), and the handler tells
-   the person what is holding their account open. A 500 says "we broke"; this says "you
-   have an unpaid invoice".
-5. **One transaction, on the write pool.** The cascade is part of the statement, so this
-   is one `DELETE FROM users WHERE id = ?` and the rest is the schema keeping its promise.
+   the person what is holding their account open.
+5. **One transaction, on the write pool:** `DELETE FROM users WHERE id = ? AND
+   password_version = ?` (*Deleting is a write*) and the outbox delete by address
+   (*Queued mail holds an address*). The cascade is the schema keeping its promise.
 6. **A migration never drops a table a foreign key names,** its own included. `DROP
    TABLE` with foreign keys on runs an implicit `DELETE FROM` that fires every foreign key
    action, at every level: the children go, theirs with them, each `SET NULL` reference
