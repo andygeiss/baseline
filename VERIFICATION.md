@@ -87,7 +87,8 @@ its highs.
 ## The tag gate
 
 **No tag ships until the first four are true, and no release is finished until the
-fifth is.** This is a gate, not a goal, and it has no override.
+fifth is.** This is a gate, not a goal. Only Andy can ship a tag with it not met, and
+this section records each time and what was not met.
 
 1. No high is known and unfixed, in any document. Every medium that is known is listed
    under *Owed* with its document. A build from the documents alone is green for each
@@ -194,99 +195,32 @@ not count.
 The run of 2026-12-04 read 28 documents whole at `74c8f92`, one reviewer each, with a
 second reader trying to refute every high and medium; it refuted none. It also built
 a library, a CLI and a web application from the documents alone, and each build's
-`make check` and `make ci` exited 0. **Two documents came back with nothing high or
-medium, are unchanged since that read, and carry its date:**
-`patterns/go-project-layout.md` and `operations/ci.md`. The nine that pass 4 of
-2026-11-10 cleared keep their date.
+`make check` and `make ci` exited 0. **`operations/ci.md` came back with nothing high or
+medium, is unchanged since, and carries its date.** So did
+`patterns/go-project-layout.md`, until `94cf437` changed it. The nine that pass 4 of
+2026-11-10 cleared keep their date, but for `patterns/go-sqlite.md`, which `6e5f736`
+and `94cf437` changed.
 
-**It found two highs, both fixed in `c2d6734`, and nobody has read the fixes:**
-`operations/web-application.md`, which now requires `ENV=prod` of a proxied
-deployment, and `patterns/go-data-deletion.md` rule 5, whose delete now names the
-counter and the outbox delete.
-
-**Every other document it read stays here**, its mediums under *Known* below:
-`SKILL.md`, `VERSIONS.md`, the README, this file, the three project types, the three
-checklists, `patterns/go-library.md`, `go-cli.md`, `go-errors-logging.md`,
-`go-config.md`, `go-http-client.md`, `go-performance.md`, `go-file-uploads.md`,
-`go-data-deletion.md`, `go-auth-sessions.md`, `wasm-client.md`, `pwa.md`,
-`css-typography.md` and `htmx-live-updates.md`, and `stack/htmx.md` and
-`stack/html.md`. **`patterns/go-auth-sessions.md` stays frozen on Andy's call,
-2026-11-10:** its medium below waits for his word.
+**Its two highs and its 45 mediums are fixed, and nobody has read the fixes:** the
+highs in `c2d6734`, the mediums in `3a1ad4f`, and what the other documents needed to
+agree with them in `94cf437`. Andy decided four things on 2026-12-04 that these carry:
+a break while v0 is a minor; Postgres is no longer offered; and the freeze on
+`patterns/go-auth-sessions.md` lifted for two changes, the address a reset link goes to
+and the rate-limit key. **Every document those commits touch is unread from them on:**
+`git diff --name-only 74c8f92 94cf437` names them, 30 but this file, and each date
+certifies the text before.
 
 ### Known, not fixed
 
-- **Mediums found by the run of 2026-12-04,** each confirmed by a second reader, by
-  the document they sit in. The full findings, lows included, with evidence, wait for
-  the next release page, off the tree in the maintainer's
-  `~/.local/share/baseline-review/2026-12-04-74c8f92.json`.
-  - `README.md`: "the lower tier wins" can read as taste beating safety; "no
-    override" against *Owed*'s owner override of a known high; the Job field as a
-    commit subject breaks `STYLE.md`'s subject rule.
-  - `STYLE.md`: a parser library cannot tell which input it may quote, so two rules
-    answer untrusted input differently (library build).
-  - This file: `patterns/go-sqlite.md` rule 7 changed in `6e5f736` after its dated
-    read, and *Owed* did not list it.
-  - `VERSIONS.md`: a project may adopt a new Go major on its own, against
-    `operations/ci.md`; "latest 4.x" lets a project vendor an htmx release with no pin.
-  - `checklists/cli-tool.md`: no box for the README's Go floor; the canonical secret
-    read exits 1 where the box asks for 2; the help text the box relies on does not
-    call the fallback leaky; the tier-1 `.env` box hangs on `run`, which a CLI may
-    delete.
-  - `checklists/library.md`: the OS-vet box drops `unix` and the GOARCH pairing; two
-    required documents where the project type names three.
-  - `checklists/web-application.md`: two boxes disagree on `?v=` for a static font;
-    no box checks `go-project-layout.md`'s dependency direction; the cap box forbids
-    replacing `MaxBytesHandler`, which the upload rule needs; the build command leaves
-    an unignored `server` binary in the root.
-  - `patterns/css-typography.md`: a rem term in `clamp()` alone does not pass
-    WCAG 1.4.4 under page zoom.
-  - `patterns/go-auth-sessions.md` (frozen): the printed /64 expression puts every
-    IPv4 client in one rate-limit bucket.
-  - `patterns/go-cli.md`: the canonical `run()` test reads the developer's own
-    environment and can send their real token; a CLI reading stdin ignores Ctrl-C
-    while it waits.
-  - `patterns/go-config.md`: the canonical parser boots in production with no secret
-    and no `BASE_URL`.
-  - `patterns/go-data-deletion.md`: its header puts the janitor and the bytes rule at
-    tier 2 where the README and `go-file-uploads.md` say tier 1; the all-tables test
-    leaves `textColumns` undefined.
-  - `patterns/go-errors-logging.md`: rule 2 puts sentinels in `domain`, which a
-    library does not have.
-  - `patterns/go-file-uploads.md`: directory-stored uploads are left out of the
-    backup question.
-  - `patterns/go-http-client.md`: the canonical `ResponseHeaderTimeout` keeps the
-    retries the ladder retires and gives up at 5 s; a context ending during the body
-    read returns an error that names no dependency.
-  - `patterns/go-library.md`: every breaking change is a major, with no v0 exception;
-    a `Deprecated` line added under an existing comment is not recognised; fuzz scope
-    narrower than `go-testing.md`'s; the `/v2` step omits the library's own imports.
-  - `patterns/go-performance.md`: `?v=` on every `/static/` URL contradicts the font
-    preload and the rename-the-file mechanism (with `css-typography.md`).
-  - `patterns/pwa.md`: the maskable icon's padding colour is hard-coded, outside the
-    lockstep rule.
-  - `patterns/wasm-client.md`: the `js/wasm` `go fix` and staticcheck lines are
-    printed without the list, and copied as shown they pass on any finding.
-  - `project-types/cli-tool.md`: the checklist alone is called enough for an existing
-    tool, but its boxes leave out the rules' conditions; the `main` size budget and
-    "all logic in `internal/`" contradict `go-cli.md`.
-  - `project-types/library.md`: a v0 break is a major in `go-library.md` and
-    `STYLE.md`; a dependency exception is a justification, not a waiver with six
-    fields; the MIT default's reason covers only public repositories.
-  - `project-types/web-application.md`: Postgres is offered with no pin, pattern or
-    checklist section.
-  - `stack/html.md`: invoker commands are Baseline Newly, so a modal ships with no
-    fallback; the live-region advice, built with the canonical OOB swap, is not
-    announced; the layout hard-codes `lang="en"`.
-
-- **High — no rule covers the address a reset link is mailed to.** A session or a token
-  alone may set it, so rule 1 of `patterns/go-auth-sessions.md` does not reach the
-  write. A stolen session sets the address and resets the password. And a reset does
-  not lock the other party out: a request to set the address, signed in when its
-  headers arrived and held open across the reset, re-pointed it after the reset had
-  ended that credential, and the next link went to them (run against the reference,
-  2026-11-10). Listed as a medium until the check of v6.0.1 ran it; the higher grade
-  holds. The reference's write names the counter since then. Closing it here takes a
-  rule: the first decision below. **It holds the next tag.**
+- **Left by the run of 2026-12-04:** whether the 2.5× bound between a font's largest
+  and smallest size in `patterns/css-typography.md` becomes a rule with a box, which
+  would add one; that document now states it only as a cited fact. A decision, below.
+  The run's findings, lows included, with evidence, wait for the next release page, off
+  the tree in the maintainer's `~/.local/share/baseline-review/2026-12-04-74c8f92.json`.
+- **Closed, unread: the address a reset link is mailed to.** The high of 2026-11-10,
+  which held the next tag: a session or a token alone could set it. Andy lifted the
+  freeze on 2026-12-04, and `3a1ad4f` makes changing it ask for the current password,
+  its write naming the counter (`patterns/go-auth-sessions.md` rule 1).
 - **Retired on 2026-11-10, on Andy's call:** `patterns/go-child-process.md`, and
   `patterns/go-cli.md` *A tool that listens* with the clause of 2026-10-09 that let a CLI
   serve the person who started it. Neither ever passed a read: nine for the first, four
@@ -324,10 +258,6 @@ checklists, `patterns/go-library.md`, `go-cli.md`, `go-errors-logging.md`,
 - **Medium — two boxes of `checklists/cli-tool.md` are marked tier 1 with no rule behind
   the mark:** partial work being safe, and `-force` for a destructive action.
   `patterns/go-cli.md` and the README's list name neither. A decision, below.
-- **Medium — `checklists/library.md` has no box for the `.env` limits of
-  `stack/makefile.md` rule 6,** which are tier 1. The rule hangs its duty on `run`'s
-  recipe, and a library deletes that target: the box needs the rule reworded first
-  (2026-11-10).
 - **Medium — no document rules a URL a user supplies.** A webhook sent through the
   canonical client reached the ops listener and its profiles, followed a redirect with
   its secret, and its "delivered" was an oracle for what the machine can reach (the
@@ -367,9 +297,6 @@ checklists, `patterns/go-library.md`, `go-cli.md`, `go-errors-logging.md`,
   carries a mark its document's header does not. And the headers of four tier-1
   documents place only some of their rules: `go-authorization.md`, `go-file-uploads.md`,
   `go-data-deletion.md`, `security-headers.md` (2026-11-10).
-- **Medium — `patterns/go-config.md` makes `DATABASE_URL` a flag, an environment
-  variable and a logged field.** A Postgres URL, which `project-types/web-application.md`
-  allows, holds a password (2026-11-10).
 - **Medium — the gates check none of the tier structure.** `make structure` and
   `make tokens` pass with a box pointing at a rule that does not exist, a mark on a
   tier-2 box, and a tier-1 section deleted (34 breaks tried, 2026-11-10).
@@ -492,10 +419,7 @@ checklists, `patterns/go-library.md`, `go-cli.md`, `go-errors-logging.md`,
   snapshot held 200, `integrity_check` ok (run, 2026-11-10). Its `runbooks/restore.md`
   empties the volume on the archive path; the replica path says "move it into place".
 - **Decisions left to Andy:**
-  - **The high: the address a reset link is mailed to.** One sentence would do: changing
-    it asks for the password. Its statement is then one a password allowed, and rule 1
-    makes it name the counter. `patterns/go-auth-sessions.md` stands at 3,800 of 3,800,
-    so the sentence needs a cut there or a number moved.
+  - Whether the 2.5× font-size bound in `patterns/css-typography.md` becomes a rule.
   - Whether a password change deletes the user's machine tokens, as a reset does.
   - Whether an account does nothing until a mailed link is followed. It closes the
     medium about an unproved address, and changes how registration works.
