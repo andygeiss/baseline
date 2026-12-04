@@ -1,6 +1,6 @@
 # Operations: CI
 
-**Last verified: 2026-09-08**
+**Last verified: 2026-12-04**
 
 **There is no CI server.** One person writes the code, runs the gates, and pushes; a
 second machine repeating that work is not worth its upkeep. The mechanical items in the
