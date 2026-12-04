@@ -299,9 +299,6 @@ as many new ones in the fixes: the run 45, the re-read 45.
   - `stack/html.md`: two documents give different rules for announcing a status update,
     and html.md says the flash's method cannot work.
   - `stack/makefile.md`: the format gate passes when gofmt cannot parse a file.
-- **Left by the run of 2026-12-04:** whether the 2.5× bound between a font's largest
-  and smallest size in `patterns/css-typography.md` becomes a rule with a box. A
-  decision, below.
 - **Closed, read once: the address a reset link is mailed to.** The high of 2026-11-10,
   which held the next tag: a session or a token alone could set it. Andy lifted the
   freeze on 2026-12-04, and `3a1ad4f` makes changing it ask for the current password,
@@ -504,7 +501,6 @@ as many new ones in the fixes: the run 45, the re-read 45.
   snapshot held 200, `integrity_check` ok (run, 2026-11-10). Its `runbooks/restore.md`
   empties the volume on the archive path; the replica path says "move it into place".
 - **Decisions left to Andy:**
-  - Whether the 2.5× font-size bound in `patterns/css-typography.md` becomes a rule.
   - Whether a password change deletes the user's machine tokens, as a reset does.
   - Whether an account does nothing until a mailed link is followed. It closes the
     medium about an unproved address, and changes how registration works.
