@@ -31,7 +31,7 @@ are ruled by `patterns/go-cli.md`, which is required reading.
 - [ ] Ctrl-C/SIGTERM cancels the context; the second ends a tool that reads stdin or shuts down slowly: `go func() { <-ctx.Done(); stop() }()`
 - [ ] In-flight work finishes or rolls back
 - [ ] Interrupted runs exit non-zero
-- [ ] Partial work is safe: units of work atomic (temp file + rename, transaction) or reruns idempotent — tier 1
+- [ ] Partial work is safe: units of work atomic (transaction, or temp file synced then renamed) or reruns idempotent — tier 1
 - [ ] README links to this baseline
 - [ ] README shows the `go install` line with its Go floor (`operations/cli-release.md`) + a 30-second usage example
 - [ ] Any waived rule recorded in the format `README.md` *Which rules can be waived* defines

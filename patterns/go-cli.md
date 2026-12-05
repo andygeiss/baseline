@@ -250,9 +250,10 @@ are in [operations/web-application.md](../operations/web-application.md)
   I/O call that takes a context gets this one. A read from stdin takes none, so the
   escape hatch above is the way out of it. `ctx.Err()` after the loop tells you
   whether you finished or were interrupted — an interrupted run SHOULD exit non-zero.
-- Partial work must be safe: either each unit of work is atomic (temp file +
-  rename, SQLite transaction) or the tool is idempotent so rerunning repairs the
-  interruption.
+- Partial work must be safe: either each unit of work is atomic (SQLite
+  transaction, or a temp file in the same directory written, `Sync`ed, closed and
+  then renamed: without the `Sync` a crash can leave the new name on an empty
+  file) or the tool is idempotent so rerunning repairs the interruption.
 
 ## Testing
 
