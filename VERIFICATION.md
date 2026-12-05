@@ -653,7 +653,7 @@ offered by waiver, and the decision says so.
 
 ### The reference, behind this corpus
 
-The reference follows `40a2a9e`, the last commit that changes anything a project reads:
+The reference follows `80f9b72`, the last commit that changes anything a project reads:
 its `SPEC.md` pins that commit, and `make check`, `make ci` and `./verify.sh` exit 0
 against it (98 steps). Two things are behind, and condition 2 needs each settled:
 
@@ -665,7 +665,7 @@ against it (98 steps). Two things are behind, and condition 2 needs each settled
   too, as not waived.
 
 Ahead of this corpus: its address write names the password counter, which no rule here
-asks for. It still asks for no password, so the high above stands there as well.
+asks for.
 
 Found in the reference beside the rules it was held against, and not fixed there:
 `gochat` validates its `-addr` at the first request, not when it parses, so a bad one
