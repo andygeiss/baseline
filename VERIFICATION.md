@@ -192,33 +192,81 @@ not count.
 
 ### Unread, or read and never passed
 
-The run of 2026-12-04 read 28 documents whole at `74c8f92`; its fixes went in at
-`c2d6734`, `3a1ad4f` and `94cf437`, on four decisions Andy made that day: a break while
-v0 is a minor, Postgres no longer offered, and the freeze on
-`patterns/go-auth-sessions.md` lifted for the address a reset link goes to and the
-rate-limit key. **A re-read the same day read the 30 documents those commits changed,
-whole, at `bbc0cbe`,** one reviewer each and a second reader on every high and medium,
-which refuted none, and built a library, a CLI and a web application from the documents
-alone: each build's `make check` and `make ci` exited 0.
+**The run of 2026-12-05 read 26 documents whole at `9d32c32`,** one reviewer each and a
+second reader on every high and medium: the 21 this list then named, `stack/htmx.md`
+and `patterns/htmx-live-updates.md`, which had dropped off it unpassed, and
+`patterns/go-project-layout.md`, `VERSIONS.md` and `VERIFICATION.md`. The second
+readers refuted one finding. No build ran: the run changed one rule, below, and a build
+waits for the next fixes. `make structure` and `make tokens` exited 0 before and after.
 
-**Eight documents carry 2026-12-04:** `operations/ci.md` from the first read, and
-`patterns/css-typography.md`, `go-errors-logging.md`, `pwa.md`, `go-sqlite.md`,
-`wasm-client.md` and `stack/go.md` from the re-read. The nine that pass 4 of 2026-11-10
-cleared keep their date, but for `go-sqlite.md`, which now carries this one.
-
-**The re-read found one high, fixed in `40a2a9e` and unread since:** the `ENV=prod` rule had
-no box and no place in the README's tier-1 list; `checklists/web-application.md` and the
-README now carry both. **Every other document the re-read covered stays here,** its
-mediums under *Known* below: the README, this file, `SKILL.md`, `STYLE.md`,
-`VERSIONS.md`, the three project types, the three checklists,
-`operations/web-application.md`, `stack/html.md`, `stack/makefile.md`, and
-`patterns/css-tokens.md`, `go-auth-sessions.md`, `go-cli.md`, `go-config.md`,
-`go-data-deletion.md`, `go-file-uploads.md`, `go-http-client.md`, `go-library.md`,
-`go-performance.md` and `go-project-layout.md`. Each pass that fixed mediums found about
-as many new ones in the fixes: the run 45, the re-read 45.
+**One document passed:** `patterns/go-project-layout.md`, eleven lows, now dated
+2026-12-05. **The run found one high, fixed in the commit that records the run and unread
+since:** a CLI's tier-1 "temp file + rename" never synced, so a crash could leave the new
+name on an empty file. `patterns/go-cli.md` *Long-running work* and its box in
+`checklists/cli-tool.md` now ask for the `Sync`. The same gap in
+`patterns/go-file-uploads.md` stays a medium below: the fix puts that document over its
+budget. **Every other document read stays here,** its mediums under *Known* below: the
+README, this file, `SKILL.md`, `STYLE.md`, `VERSIONS.md`, the three project types, the
+three checklists, `operations/web-application.md`, `stack/html.md`, `stack/htmx.md`,
+`stack/makefile.md`, and `patterns/css-tokens.md`, `go-auth-sessions.md`, `go-cli.md`,
+`go-config.md`, `go-data-deletion.md`, `go-file-uploads.md`, `go-http-client.md`,
+`go-library.md`, `go-performance.md` and `htmx-live-updates.md`. Of the 2026-12-04
+mediums every one still held but one, which a second reader graded low: Postgres is
+offered by waiver, and the decision says so.
 
 ### Known, not fixed
 
+- **Mediums found by the run of 2026-12-05,** 30 new, each confirmed by a second
+  reader, by the document they sit in. Its findings, lows included, with evidence, are
+  off the tree in the maintainer's
+  `~/.local/share/baseline-review/2026-12-05-9d32c32.json`.
+  - `README.md`: it calls itself on no read path, but every new project reads its task
+    brief, and with it the web floor is over 25,000.
+  - `VERIFICATION.md`: moving a date after the reference sync makes condition 4 fail,
+    so the pin is not the last commit projects read; v6.0.2 is recorded as shipped, but
+    its tag was never pushed and it has no release page.
+  - `SKILL.md`: no route for an existing repository that is not a baseline project.
+  - `STYLE.md`: a dependency update is typed `chore`, which bumps nothing, so a CLI's
+    security update never reaches `go install` users; the quoting exception names two
+    kinds of value, and *Never log* names more, a person's name among them.
+  - `VERSIONS.md`: its date moved with a pin commit while this list named it read and
+    not passed.
+  - `project-types/library.md`: the v1 promise lets an addition to an exported
+    interface, or a changed signature, ship as a minor.
+  - `project-types/web-application.md`: "read how the reference does it" sends agents
+    to a reference this file records as behind.
+  - `checklists/cli-tool.md`: a GOARCH-specific file is vetted by no box and no gate;
+    `operations/ci.md`'s file-name-case rule for `//go:embed` has no box, and the
+    CLI's migrations are embedded; the README must link to the baseline, and no
+    document a CLI reads gives its address (the same in `checklists/web-application.md`).
+  - `checklists/library.md`: the zero-dependency box loses to `stack/go.md`'s approved
+    list under the collision order.
+  - `operations/web-application.md`: SQLite writes temp files outside the one writable
+    path the contract names; "the proxy adds TLS and compression, never correctness"
+    contradicts the rate limiter and the `Secure` cookie; `BASE_URL` must be set but
+    need not be https, and the parser takes http.
+  - `stack/makefile.md`: `make check` drops an unignored `./server` into a web
+    application's root, and only the CLI is told to ignore it.
+  - `patterns/css-tokens.md`: changing only the hue puts the light accent outside sRGB,
+    and the stated measurement then records too high a contrast.
+  - `patterns/go-auth-sessions.md`: a request in flight across `RenewToken` writes the
+    old, emptied token back and signs the user out.
+  - `patterns/go-cli.md`: the canonical error messages name the fault, not the fix or
+    where the value came from.
+  - `patterns/go-data-deletion.md`: the outbox delete by address does not say how an
+    address is compared; "which files were theirs" misses bytes the cascade takes two
+    levels down.
+  - `patterns/go-http-client.md`: the retry-library ban rests only on the approved
+    list, which a README line can widen.
+  - `patterns/go-library.md`: adding a struct field counts as minor, but a
+    non-comparable field breaks every consumer who compares the struct.
+  - `patterns/go-performance.md`: the edited-tree assertion does not catch the
+    regression it is said to catch.
+  - `patterns/htmx-live-updates.md`: a poll whose thing is gone gets a 404 that swaps
+    nothing and polls forever; the region snippet polls the page's own URL, which rule 4
+    303s for a plain request: a loop; the capped `Since` does not say which rows it
+    keeps; the send path swaps the `aria-live` list itself, which `stack/html.md` says
+    announces nothing.
 - **Mediums found by the re-read of 2026-12-04,** 45 new, each confirmed by a second
   reader, by the document they sit in. Its findings, lows included, with evidence, wait
   for the next release page, off the tree in the maintainer's
