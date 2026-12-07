@@ -392,7 +392,8 @@ boxes are tier 1.
 
 `patterns/go-http-client.md` — timeouts, retries, body limits.
 
-- [ ] Uses an injected client with a timeout, never `http.DefaultClient`, never `InsecureSkipVerify` — tier 1
+- [ ] Uses an injected client with a timeout, never `http.DefaultClient`
+- [ ] Never sets `InsecureSkipVerify` — tier 1
 - [ ] Checks `resp.StatusCode`
 - [ ] Caps the body it reads
 - [ ] Nothing calls a remote system at boot
