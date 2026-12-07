@@ -24,7 +24,7 @@ are ruled by `patterns/go-cli.md`, which is required reading.
 - [ ] Single static binary builds: `CGO_ENABLED=0 go build .` (or `./cmd/...` in a multi-binary module)
 - [ ] `main` package at module root — `cmd/<name>/` only when the module ships several binaries
 - [ ] Logic in `internal/`
-- [ ] The binary's name is free: `command -v <name>` finds nothing on a stock macOS and Linux box, or another tool runs in its place (`project-types/cli-tool.md`)
+- [ ] The binary's name is free: `command -v <name>` finds nothing on a stock macOS and Linux box (`project-types/cli-tool.md`)
 - [ ] `run(ctx, args, stdout, stderr)` pattern, plus a `stdin io.Reader` where the tool reads stdin
 - [ ] `os.Exit` in `main` only
 - [ ] Every failure of the work itself surfaces as `tool: <cause>` on stderr
@@ -32,7 +32,7 @@ are ruled by `patterns/go-cli.md`, which is required reading.
 - [ ] In-flight work finishes or rolls back
 - [ ] Interrupted runs exit non-zero
 - [ ] Partial work is safe: units of work atomic (transaction, or temp file synced then renamed) or reruns idempotent — tier 1
-- [ ] README links to this baseline
+- [ ] README links to this baseline, `https://github.com/andygeiss/baseline`
 - [ ] README shows the `go install` line with its Go floor (`operations/cli-release.md`) + a 30-second usage example
 - [ ] Any waived rule recorded in the format `README.md` *Which rules can be waived* defines
 - [ ] `SPEC.md` at the repo root, shaped by `README.md` *The task brief*
@@ -200,7 +200,7 @@ interface.
 - [ ] `go install github.com/andygeiss/<tool>@<tag>` (`…/<tool>/vN@<tag>` past v1, `…/cmd/<name>@<tag>` in a multi-binary module) resolves with an empty `GOMODCACHE`
 - [ ] `<tool> -version` (or `<tool> version`) prints the tag
 - [ ] No release binaries — not until a user without a Go toolchain asks
-- [ ] Semver honored: breaking changes to flags, exit codes, `-json` fields, or the meaning of stdout output only in a major release
+- [ ] Semver honored: breaking changes to flags, exit codes, `-json` fields, or the meaning of stdout output only in a major release, or a minor while the module is v0
 - [ ] Past v1 the module path carries `/vN`
 
 ## Fixing something measurably slow
