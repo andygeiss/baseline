@@ -3,13 +3,14 @@
 **Tier 1** (safety — never waived) · Last verified: 2026-09-08 · Sessions: `alexedwards/scs/v2` (v2.9.0) · Hashing: argon2id
 
 Tier 1: the cookie flags, the token hashed in the store, the store's two MUSTs,
-`RenewToken` and `Destroy`, what a password change asks for, ends and writes, the
-no-enumeration rule, the argon2id parameters, the rate limits, the
-reset token, every machine-token rule, and re-resolving a long-lived connection. The
-rest of the scs wiring and the redirect mechanics are tier 2.
+`RenewToken` and `Destroy`, what a password change asks for, ends and writes, what
+changing the address reset links go to asks for and writes, the no-enumeration rule,
+the argon2id parameters, the rate limits, the reset token, every machine-token rule,
+and re-resolving a long-lived connection. The rest of the scs wiring and the redirect
+mechanics are tier 2.
 
 Server-side sessions: the cookie carries only a random token; all session data lives in
-SQLite. Nothing is decrypted client-side, nothing to key-rotate, revocation is one statement.
+SQLite.
 
 This document answers *who is signed in*, and stops there. *May that actor touch this
 row* is the next question and a separate tier-1 document:
@@ -101,9 +102,10 @@ MUST rules:
    stores its value at login and at its own password change, and *Machine tokens* rule 6's
    lookup finds no user under a session whose value differs: the middleware signs it out,
    and a socket's re-check closes it. **Changing the address reset links go to asks for
-   the current password too. Every statement that sets a new password moves the counter,
-   and every statement a password or a reset link allowed names the value its request
-   loaded** (`… WHERE id = ? AND password_version = ?`): no row changed is a refusal.
+   the current password too. Every statement that sets a new password, which a rehash
+   does not, moves the counter, and every statement a password or a reset link allowed
+   names the value its request loaded** (`… WHERE id = ? AND password_version = ?`): no
+   row changed is a refusal.
 2. **No user enumeration.** Unknown email and wrong password return the identical
    message and take the same time: on unknown user, verify against a precomputed dummy
    hash anyway. Registration by email address answers a taken and a free address the
