@@ -149,8 +149,17 @@ entries: the eighth release to go out with the gate not met.
 **v6.0.2 moved only the Go pin, to 1.27.4** (`0f22ef3`), on Andy's word: GO-2026-6859
 fails `govulncheck` for every `net/http` program below it. No pass read the change, and
 the reset-address high still stands: the ninth release to go out with the gate not met.
-Its tags in both repositories are local, unpushed, and it has no release page:
-condition 5 is owed for it.
+Its tags stayed local until 2026-12-07, when they were pushed and given release pages
+with v6.0.3.
+
+**v6.0.3 went out on 2026-12-07 on Andy's decision ("merge, tag, release everything"),
+with the gate not met.** No high is known, and every known medium is listed under
+*Owed*; but no build from the documents alone ran for the rules the 2026-12-04, -05 and
+-07 runs changed, *The reference, behind this corpus* holds two entries, and twenty-three
+documents are listed unread. It carries the pins since v6.0.2 (htmx 4.0.2,
+`modernc.org/sqlite` v1.64.0, TinyGo 0.45.0), the fixes of the three runs, and the
+removal of the per-document 90-day warning: the tenth release to go out with the gate
+not met.
 
 **Conditions 2 and 4 were one sentence until 2026-08-18, and it was one no release
 could meet.** It read "`./verify.sh` exits 0 against the exact baseline commit
