@@ -157,7 +157,8 @@ could meet.** It read "`./verify.sh` exits 0 against the exact baseline commit
 being tagged" — but the run record then lived in this file and named the reference
 commit, so the tagged commit could never be the one the reference pinned. The order
 now: the rules commit, the *Owed* section brought up to date with the dates it moves,
-the reference synced and tagged against that commit, the tag, then the release page.
+the reference synced and tagged against the commit that moves those dates, this file's
+reference section updated, the tag, then the release page.
 
 **Every release met that gate in substance and none met it literally.** v3.6.0
 through v3.9.0 each pinned a commit that is not the tagged one, and the whole
