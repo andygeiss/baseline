@@ -156,8 +156,8 @@ condition 5 is owed for it.
 could meet.** It read "`./verify.sh` exits 0 against the exact baseline commit
 being tagged" — but the run record then lived in this file and named the reference
 commit, so the tagged commit could never be the one the reference pinned. The order
-now: the rules commit, the reference synced and tagged against it, the *Owed* section
-brought up to date, the tag, then the release page.
+now: the rules commit, the *Owed* section brought up to date with the dates it moves,
+the reference synced and tagged against that commit, the tag, then the release page.
 
 **Every release met that gate in substance and none met it literally.** v3.6.0
 through v3.9.0 each pinned a commit that is not the tagged one, and the whole
@@ -202,7 +202,7 @@ readers refuted one finding. No build ran: the run changed one rule, below, and 
 waits for the next fixes. `make structure` and `make tokens` exited 0 before and after.
 
 **One document passed:** `patterns/go-project-layout.md`, eleven lows, now dated
-2026-12-05. **The run found one high, fixed in the commit that records the run and unread
+2026-12-05. **The run found one high, fixed in `a29f3df` and unread
 since:** a CLI's tier-1 "temp file + rename" never synced, so a crash could leave the new
 name on an empty file. `patterns/go-cli.md` *Long-running work* and its box in
 `checklists/cli-tool.md` now ask for the `Sync`. The same gap in
@@ -533,7 +533,7 @@ offered by waiver, and the decision says so.
   full protocol; and the box for a user's id fires under *Deleting a person*, after
   the id was chosen.
 - **Low — `govulncheck` reported GO-2026-5932** in `golang.org/x/crypto` v0.58.0 on
-  2026-10-31 and again on 2026-11-10: no fix released, and not called.
+  2026-10-31 and again on 2026-11-10, not called; fixed from x/crypto v0.59.0.
 - **Low — commit subjects.** `STYLE.md` asks for the imperative; most of this
   repository's subjects are noun phrases.
 - **Low — what the builds from the documents had to invent:** twenty decisions on
@@ -668,8 +668,7 @@ against it (98 steps). Two things are behind, and condition 2 needs each settled
 
 Found in the reference beside the rules it was held against, and not fixed there:
 `gochat` validates its `-addr` at the first request, not when it parses, so a bad one
-exits 1 where the checklist asks for 2, and it reads `os.Stdin` inside `run`, where
-`patterns/go-cli.md` hands it in; its chat client retries a 500, waits without jitter
+exits 1 where the checklist asks for 2; its chat client retries a 500, waits without jitter
 and ignores `Retry-After`, against `patterns/go-http-client.md`; and its request log
 keeps the last status written, which is the medium above.
 
