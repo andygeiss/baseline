@@ -231,8 +231,10 @@ stay here unread: `STYLE.md`, `VERSIONS.md`, `project-types/cli-tool.md`,
     count; counted, the web floor is about 26,100 of 25,000.
   - `VERIFICATION.md`: the release order named the rules commit as the pin (found by
     the final read, corrected in `e9bc154`, unread).
-  - `SKILL.md`: no route for an existing repository that is not a baseline project;
-    past 90 days it says keep going, `VERSIONS.md` says stop and ask.
+  - `SKILL.md`: no route for an existing repository that is not a baseline project.
+    Its 90-day rule, which said keep going where `VERSIONS.md` says stop and ask, was
+    removed on Andy's word of 2026-12-07; only `VERSIONS.md`'s date asks anything of an
+    agent now.
   - `STYLE.md`: a dependency update is typed `chore`, which bumps nothing, so a CLI's
     security update never reaches `go install` users; the quoting exception names two
     kinds of value, and *Never log* names more, a person's name among them.
@@ -654,7 +656,7 @@ patterns landed — was closed on 2026-08-18 by moving the two numbers instead. 
 is recorded under *Budget decisions* below, along with the rule that governs the next one.
 
 **`make tokens` stays red while an entry sits here, and that is the point.** The red run is
-the reminder, exactly as a `Last verified:` date past ninety days is the reminder. The way
+the reminder, exactly as a `VERSIONS.md` date past ninety days is the reminder. The way
 to clear it is the work under *Paid back by*, or a deliberate move of the number in a commit
 that moves nothing else — never an edit folded into the change that blew the budget, which
 turns a waiver into a new normal with nobody deciding to.

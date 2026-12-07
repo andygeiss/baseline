@@ -51,13 +51,6 @@ one file because a change to an existing project reads the sections it fires and
 else — the most common thing anyone does here — and because a trigger pointing at a
 document no box ever checks is how a rule goes missing. It still stands on its own.
 
-**Check the dates before you trust any of it.** Every document carries a
-`Last verified:` date. If today is more than **90 days** after that date, say so to the
-user before following the document, and name what you think has moved (a Go release, an
-htmx release, an scs release). A stale baseline still beats a guess — it does not beat
-asking. This is the one place where "the baseline wins over training data" softens: past
-90 days, put both numbers in front of the user instead of silently picking one.
-
 ## Install into Claude Code
 
 `make install` symlinks this repo to `~/.claude/skills/engineering-baseline`;
@@ -378,9 +371,9 @@ paragraph in two files is a status paragraph that goes stale in one of them.
 ## Maintenance protocol (humans)
 
 - Every document carries a `Last verified:` date. Re-verify at least **every 3 months**,
-  and always after a major release of Go (Feb/Aug) or htmx. Past 90 days an agent says
-  so before it follows the document ([SKILL.md](SKILL.md) *First, check the date*) —
-  that warning is the reminder. **A date moves when an independent reviewer has read the
+  and always after a major release of Go (Feb/Aug) or htmx. Only `VERSIONS.md`'s date
+  asks anything of an agent, and its header says what; a document's date is for
+  maintainers. **A date moves when an independent reviewer has read the
   whole document as it stands and found nothing high or medium**
   ([VERIFICATION.md](VERIFICATION.md) *Grading a finding*). Nothing else moves it: not an
   edit, not a version update, not a read of a diff.

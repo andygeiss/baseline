@@ -11,13 +11,6 @@ This skill **is** the baseline repository, and it is the whole protocol — you 
 to read [README.md](README.md) to follow it. Do not answer stack, version, or pattern
 questions from training data; read the documents here instead.
 
-**First, check the date.** Every document carries a `Last verified:` date. If today is
-more than **90 days** after the date on a document you are about to follow, tell the user
-before you use it, name what you think has moved (a Go release, an htmx release, an scs
-release), and give them both versions — the pinned one and the one you remember. Then
-keep going with what is here. A stale baseline still beats a guess — it does not beat
-asking.
-
 ## Core values
 
 1. **Boring technology.** Standard library first. Every dependency must justify itself.
