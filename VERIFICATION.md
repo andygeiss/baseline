@@ -587,9 +587,9 @@ stay here unread: `STYLE.md`, `VERSIONS.md`, `project-types/cli-tool.md`,
 
 ### The reference, behind this corpus
 
-The reference follows `80f9b72`, the last commit that changes anything a project reads:
+The reference follows `94d9f3c`, the commit that moves the run of 2026-12-07's dates:
 its `SPEC.md` pins that commit, and `make check`, `make ci` and `./verify.sh` exit 0
-against it (98 steps). Two things are behind, and condition 2 needs each settled:
+against it (101 steps). Two things are behind, and condition 2 needs each settled:
 
 - **Attachments are blobs under a 3 MiB cap.** `patterns/go-file-uploads.md` keeps a
   blob for what fits the blanket 1 MiB cap since `768e460`. The reference's README lists
