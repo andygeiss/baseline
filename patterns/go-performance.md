@@ -1,6 +1,6 @@
 # Pattern: Performance (Go)
 
-**Tier 2** (shape — waived only on the record) · Last verified: 2026-09-08
+**Tier 2** (shape — waived only on the record) · Last verified: 2026-12-07
 
 The ops listener this document profiles through is tier 1 —
 [go-http-server.md](go-http-server.md) owns it.

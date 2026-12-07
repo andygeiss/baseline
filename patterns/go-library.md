@@ -1,6 +1,6 @@
 # Pattern: Go Library
 
-**Tier 2** (shape — waived only on the record) · Last verified: 2026-09-04
+**Tier 2** (shape — waived only on the record) · Last verified: 2026-12-07
 
 The mechanics behind [project-types/library.md](../project-types/library.md):
 layout, doc comments, `Example` functions, fuzzing with a seed corpus, and the

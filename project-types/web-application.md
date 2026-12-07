@@ -1,6 +1,6 @@
 # Project Type: Web Application
 
-**Last verified: 2026-09-04**
+**Last verified: 2026-12-07**
 
 Server-rendered web application. This is the default and preferred shape for anything
 with a UI — from a todo list to a SaaS dashboard.
