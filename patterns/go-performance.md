@@ -13,7 +13,7 @@ HTML over the wire with no client framework tax. Performance work is therefore
 
 - **Profiles:** `net/http/pprof` on the localhost-only ops listener (see
   [operations/web-application.md](../operations/web-application.md)) —
-  `go tool pprof http://localhost:6060/debug/pprof/profile?seconds=30`.
+  `go tool pprof 'http://localhost:6060/debug/pprof/profile?seconds=30'`.
 - **Benchmarks:** stdlib `go test -bench . -benchmem` for hot paths (domain logic,
   rendering); compare changes with `benchstat` (dev-only tool, not a dependency).
   A benchmark accompanies any change justified by "performance", and its body sits under
@@ -30,15 +30,17 @@ HTML over the wire with no client framework tax. Performance work is therefore
   `cmd/server/default.pgo` — next to the main package, which is where `go build`
   auto-detects it (the repo root is *not* checked). Typically 2–7 % CPU reduction;
   refresh the profile when the workload shifts materially.
-- Release builds: `CGO_ENABLED=0 go build -trimpath ./cmd/server` (static binary,
-  reproducible paths) — the same flags `make check`'s build gate and `make build`
-  use, and no extra ones; one definition of "release-shaped".
+- Release builds: `CGO_ENABLED=0 go build -trimpath -o bin/ ./cmd/server` (static binary,
+  reproducible paths, output in the ignored `bin/`) — what `make build` runs, with
+  the same `CGO_ENABLED=0 -trimpath` as `make check`'s build gate and no extra
+  flags; one definition of "release-shaped".
 
 ## Runtime configuration
 
 - **`GOMEMLIMIT`** MUST be set in production to ~85–90 % of the memory actually
   available to the process (e.g. `GOMEMLIMIT=450MiB` on a 512 MiB box/container).
-  Prevents both OOM kills and over-eager GC.
+  It makes the GC work harder near the limit; it is a soft limit and does not
+  prevent an OOM kill.
 - **`GOMAXPROCS`:** leave it alone — since Go 1.25 the runtime is cgroup-aware and
   respects container CPU limits on its own.
 
@@ -153,8 +155,8 @@ test binary's own build is only ever one of the three cases, so the other two
 are reachable only as table rows. Test all three — a released version used as it
 is, a clean checkout named by its commit, and every edited-tree shape producing
 a name that changes between boots. That last assertion is the one that catches a
-regression, and it is written as `got != info.Main.Version`, not against a fixed
-string.
+regression, and it is written as `got` differing from both `info.Main.Version`
+and the row's `vcs.revision` cut to 12 characters, not against a fixed string.
 
 Two consequences worth writing into the project's own developer documentation,
 because both look like bugs the first time:
