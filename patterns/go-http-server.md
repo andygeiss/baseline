@@ -192,8 +192,10 @@ func OpsHandler(readDB *sql.DB, version string) http.Handler {
 		ctx, cancel := context.WithTimeout(r.Context(), time.Second)
 		defer cancel()
 		status, state := http.StatusOK, "ok"
-		if err := readDB.PingContext(ctx); err != nil {
-			status, state = http.StatusServiceUnavailable, "unavailable"
+		if readDB != nil { // nil: no database, nothing to ping
+			if err := readDB.PingContext(ctx); err != nil {
+				status, state = http.StatusServiceUnavailable, "unavailable"
+			}
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(status)
