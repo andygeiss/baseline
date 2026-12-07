@@ -16,7 +16,8 @@ consumer.
 
 No trigger: these fire for every library. Language conventions are ruled by `stack/go.md`;
 layout, doc comments, and release mechanics by `patterns/go-library.md`; the port rules by
-`patterns/go-ports-adapters.md`. All three are required reading.
+`patterns/go-ports-adapters.md`. All three are required reading. The API contract boxes
+stand for `project-types/library.md` *API design rules*.
 
 ### Justification
 
@@ -36,9 +37,9 @@ layout, doc comments, and release mechanics by `patterns/go-library.md`; the por
 ### API contract
 
 - [ ] Accept interfaces, return structs
-- [ ] `context.Context` is the first parameter on anything that blocks
+- [ ] `context.Context` is the first parameter on anything that does I/O or can block
 - [ ] Zero values usable, or a single `New(...)` with a config struct
-- [ ] No functional options without justification
+- [ ] No functional options except on an API with many independent optional knobs
 - [ ] No panics across the API boundary except documented programmer error
 - [ ] No `init()` side effects
 - [ ] No package-level mutable state but its sentinel errors
@@ -50,7 +51,7 @@ layout, doc comments, and release mechanics by `patterns/go-library.md`; the por
 - [ ] No `replace` directives on main
 - **Once v1.0.0 is tagged:**
   - [ ] It was tagged deliberately
-  - [ ] No exported symbol renamed, removed, or behavior-changed since
+  - [ ] No change since that `patterns/go-library.md` *Release mechanics* counts as major
   - [ ] The module path would be `/v2` for any post-v1 break — and that was fought hard
 
 ### Documentation
@@ -61,7 +62,7 @@ layout, doc comments, and release mechanics by `patterns/go-library.md`; the por
 - **README:**
   - [ ] Install line
   - [ ] 30-second example
-  - [ ] Link to this baseline
+  - [ ] Link to this baseline, `https://github.com/andygeiss/baseline`
   - [ ] Any waived rule recorded in the format `README.md` *Which rules can be waived* defines
 - [ ] `SPEC.md` at the repo root, shaped by `README.md` *The task brief*
 
@@ -78,7 +79,7 @@ consumers log, so *Never log* binds what an error holds.
 - [ ] Branchable failures exported as sentinel errors
 - [ ] No returned error holds what *Never log* names — tier 1
 
-## Writing a comment, a doc comment, a README, or a commit message
+## Writing a comment, a doc comment, a README, a commit message, an error message, or a prompt
 
 `STYLE.md` — point first, short sentences, plain words: the bar for everything a human
 reads.
@@ -105,7 +106,7 @@ reads.
 `stack/makefile.md`, then `operations/ci.md` — there is no CI server; the Makefile is the
 gate.
 
-- [ ] `Makefile` at the repo root is `stack/makefile.md`'s, differing only as its rules 1, 3 and 5 allow — for a library, the cut: no `MAIN`, `run`, `build`, `clean`; `.PHONY: check ci fmt test`
+- [ ] `Makefile` at the repo root is `stack/makefile.md`'s, differing only as its rules 1, 3 and 5 allow — for a library, the cut: no `MAIN`, `run`, `build`, `clean`
 - [ ] Targets alphabetical
 - [ ] `check` named as `.DEFAULT_GOAL`
 - [ ] `make check` is green
@@ -120,6 +121,7 @@ gate.
 - **If a recipe loads `.env` (`stack/makefile.md` rule 6):**
   - [ ] `.env` is gitignored, by the commit whose `Makefile` first loads it — tier 1
   - [ ] No gate reads it — `check`, `ci`, `test`
+  - [ ] Production never uses it — tier 1
 - **If a recipe runs a tool whose output is committed or flashed (generated code, a module) — not `go build`, not a formatter:**
   - [ ] It names an exact version, never `@latest`, and every recipe running it as an installed binary checks that version first; a `go run …@$(V)` line is its own check
 
