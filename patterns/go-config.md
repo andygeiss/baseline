@@ -92,6 +92,9 @@ func parseConfig(args []string, stderr io.Writer) (Config, error) {
 	if err != nil || u.Hostname() == "" || (u.Scheme != "http" && u.Scheme != "https") {
 		return Config{}, fmt.Errorf("base-url %q: want an absolute http or https URL", raw)
 	}
+	if c.Env == "prod" && u.Scheme != "https" {
+		return Config{}, fmt.Errorf("ENV=prod: base-url %q: want https", raw)
+	}
 	c.BaseURL = u
 	if strings.ContainsAny(c.MailFrom, "\r\n") {
 		return Config{}, fmt.Errorf("mail-from %q: holds a carriage return or newline", c.MailFrom)
@@ -129,17 +132,14 @@ after the arguments parsed. Printing happens in exactly one place per failure ki
    `PORT` MUST NOT be discovered by a half-started process that already created files.
    This covers **local** facts only — flags, files, the database this binary owns. Nothing
    another system has to answer runs at boot ([go-http-client.md](go-http-client.md)
-   *Boot does not wait on a dependency*): validating hard at startup and refusing to
-   start over somebody else's outage are different decisions, and only the first is this
-   rule.
+   *Boot does not wait on a dependency*).
 2. **Validate at the edge, store the parsed type.** `LogLevel` is a `slog.Level`, not a
    string that some later code re-parses and re-fails on.
 3. **Every value has a default that works.** `go run ./cmd/server` with an empty
    environment MUST start a working app on `127.0.0.1:8080`.
 4. **`internal/` never reads the environment.** Pass the fields a package needs, not the
    struct: `app.New(templates, store, cfg.Env == "dev")`. The dependency direction forces
-   it — `internal/app` cannot import the `main` package's `Config` — and that is the rule
-   working, not an obstacle.
+   it: `internal/app` cannot import the `main` package's `Config`.
 5. **Flag name and env var say the same thing.** `-log-level` ↔ `LOG_LEVEL`. The help
    text names the variable (`"(env LOG_LEVEL)"`), so `-h` is the complete contract and no
    separate document can drift from it. The variables that are *not* flags (`ENV`,
