@@ -155,8 +155,10 @@ test binary's own build is only ever one of the three cases, so the other two
 are reachable only as table rows. Test all three — a released version used as it
 is, a clean checkout named by its commit, and every edited-tree shape producing
 a name that changes between boots. That last assertion is the one that catches a
-regression, and it is written as `got` differing from both `info.Main.Version`
-and the row's `vcs.revision` cut to 12 characters, not against a fixed string.
+regression, and it asserts that `got` is a boot id: `strconv.ParseInt(got, 36, 64)`
+succeeds and lands between `time.Now().UnixMilli()` read just before the call and
+just after it. Not against a fixed string, and not two calls differing: two calls in
+one millisecond return the same id.
 
 Two consequences worth writing into the project's own developer documentation,
 because both look like bugs the first time:
