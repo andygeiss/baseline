@@ -80,10 +80,9 @@ decision already made.
 - **Start at v0** and stay there until the API has survived contact with at least
   two real consumers. v0 is the design phase; break freely. A break before v1 is a minor bump,
   noted in the tag message.
-- **Tagging v1.0.0 is the promise:** from then on, nothing exported is renamed,
-  removed, given a new signature, or changed in behavior that consumers can observe,
-  and no exported interface gains a method. Other additions are minor releases; fixes
-  are patches.
+- **Tagging v1.0.0 is the promise:** from then on, nothing that
+  [go-library.md](../patterns/go-library.md) *Release mechanics* counts as major
+  ships without a `/v2`.
 - **A breaking change after v1 requires a `/v2` module path** — which splits every
   consumer and doubles maintenance. Treat needing v2 as a design failure to learn
   from; exhaust additive options (new function alongside old, deprecation notes)
