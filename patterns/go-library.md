@@ -116,17 +116,18 @@ Semver tags `vX.Y.Z`, under the tag discipline of
 [operations/cli-release.md](../operations/cli-release.md) — bar its `go install` check,
 which cannot run on a library — with the library's contract in place of the CLI's. From v1.0.0 on, major = any of:
 
-- Renaming or removing an exported symbol, changing a signature, or removing
-  a struct field.
-- Changing observable behavior consumers rely on.
+- Renaming or removing an exported symbol, changing a signature, removing
+  a struct field, changing an exported field's type, or making a comparable
+  struct non-comparable (a slice, map or func field).
+- Changing behavior that consumers can observe.
 - Adding a method to an exported **interface** — an implementor outside the
   module breaks unless it embeds the interface. (One more reason libraries
   accept interfaces and return structs: exported interfaces are rare on
   purpose.)
 
-Additions (new function, method, field) are minor; fixes are patches. Under v0
-a break is a minor bump, noted in the tag message: v0 promises no
-compatibility ([project-types/library.md](../project-types/library.md)).
+Additions (new function, method, a field that keeps the struct comparable) are
+minor; fixes are patches. Under v0 a break is a minor bump, noted in the tag
+message: v0 promises no compatibility ([project-types/library.md](../project-types/library.md)).
 
 - **Deprecate before removing:** end the old symbol's doc comment with a
   `Deprecated:` paragraph. A blank `//` line must set it off; without one,
@@ -155,7 +156,8 @@ compatibility ([project-types/library.md](../project-types/library.md)).
   `@latest` skips it.
 - **`/v2`, when it truly cannot be avoided:** the module line becomes
   `module github.com/andygeiss/mylib/v2`, and so does every import of the
-  module in its own tests and examples, before the tag exists. Miss one and
+  module in its own code, tests and examples, and the README's install line and
+  example, before the tag exists. Miss an import and
   `go test` asks you to `go get` the old path; doing so makes the tests run
   against v1. Tags start at `v2.0.0`, and every consumer must edit its
   imports — the split that makes the project type call it a design failure to
