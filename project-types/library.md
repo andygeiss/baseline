@@ -30,13 +30,13 @@ order is dependency order.
 
 1. [stack/go.md](../stack/go.md) — language conventions and toolchain
 2. [patterns/go-library.md](../patterns/go-library.md) — layout, doc comments, Example functions, fuzz corpus, release mechanics
-3. [patterns/go-ports-adapters.md](../patterns/go-ports-adapters.md) — the port rules a library lives by: take the consumer's interface, never invent one (the adapter and fake halves are for programs)
+3. [patterns/go-ports-adapters.md](../patterns/go-ports-adapters.md) — the port rules a library lives by: an interface is declared by the package that calls it (the adapter and fake halves are for programs)
 
 **A document is required only when it changes a decision you make before the first
 line of code.** Anything you can read at the moment you write the thing is a trigger
-section in the checklist. Ports & adapters is required here for exactly that reason: "accept
-the consumer's interface, never invent one" is an API design rule, and a library gets
-it wrong at design time or not at all.
+section in the checklist. Ports & adapters is required here for exactly that reason:
+"the package that calls an interface declares it" is an API design rule, and a library
+gets it wrong at design time or not at all.
 
 ## Open when you reach the thing it covers
 
@@ -57,8 +57,8 @@ decision already made.
   module grows more packages, detail packages live in `internal/` —
   unexported-by-directory beats unexported-by-convention.
 - **Accept interfaces, return structs.** Take `io.Reader`/`fs.FS`/small
-  consumer-shaped interfaces instead of concrete types and file paths; return
-  concrete types the caller can grow with.
+  interfaces declared where the library calls them, instead of concrete types and
+  file paths; return concrete types the caller can grow with.
 - **`context.Context` first parameter** on anything that does I/O or can block.
 - **Take the HTTP client, never build one.** A library that constructs its own
   `*http.Client` has chosen a timeout and retry policy for every consumer, with
@@ -81,8 +81,9 @@ decision already made.
   two real consumers. v0 is the design phase; break freely. A break before v1 is a minor bump,
   noted in the tag message.
 - **Tagging v1.0.0 is the promise:** from then on, nothing exported is renamed,
-  removed, or changed in behavior that consumers can observe. Additions are minor
-  releases; fixes are patches.
+  removed, given a new signature, or changed in behavior that consumers can observe,
+  and no exported interface gains a method. Other additions are minor releases; fixes
+  are patches.
 - **A breaking change after v1 requires a `/v2` module path** — which splits every
   consumer and doubles maintenance. Treat needing v2 as a design failure to learn
   from; exhaust additive options (new function alongside old, deprecation notes)
@@ -95,8 +96,9 @@ decision already made.
 - Every exported symbol has a doc comment.
 - Runnable `Example` functions (`func ExampleParse()`) for the main entry points —
   they render on pkg.go.dev *and* compile under `make check`, so the docs can't rot.
-- README: install line, the 30-second example, link to this baseline, and any waived
-  rule in the format [README.md](../README.md) *Which rules can be waived* defines.
+- README: install line, the 30-second example, link to this baseline,
+  https://github.com/andygeiss/baseline, and any waived rule in the format
+  [README.md](../README.md) *Which rules can be waived* defines.
 
 ## Testing
 
