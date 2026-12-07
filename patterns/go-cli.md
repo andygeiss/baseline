@@ -3,8 +3,9 @@
 **Tier 2** (shape — waived only on the record) · Last verified: 2026-09-05
 
 **One rule here is tier 1 and never waived:** a secret never arrives on a command line,
-the tool's own or that of a program it runs (*Config precedence*). Whether the tool
-grows a `-json` flag is tier 3, chosen per project.
+the tool's own or that of a program it runs, and one the tool hands to a program goes
+only into `cmd.Env` or a file only the user can read (*Config precedence*). Whether the
+tool grows a `-json` flag is tier 3, chosen per project.
 
 The mechanics behind [project-types/cli-tool.md](../project-types/cli-tool.md):
 process skeleton, flags, streams, exit codes, version reporting, testing.
@@ -149,28 +150,32 @@ The subcommand calls it right after parsing its flags, before any work starts:
 // token prefers the file, because $MYTOOL_TOKEN leaks into every child process.
 // Secret is go-config.md's type: a -v line that prints the config prints REDACTED.
 func token(path string, stderr io.Writer) (Secret, error) {
-	s := os.Getenv("MYTOOL_TOKEN")
+	s, from := os.Getenv("MYTOOL_TOKEN"), "MYTOOL_TOKEN"
 	if path != "" {
 		b, err := os.ReadFile(path)
 		if err != nil {
-			fmt.Fprintf(stderr, "mytool: read token file: %v\n", err)
+			fmt.Fprintf(stderr, "mytool: %v — fix -token-file or MYTOOL_TOKEN_FILE\n", err)
 			return "", errUsage
 		}
-		s = string(b)
+		s, from = string(b), fmt.Sprintf("token file %q", path)
 	}
 	s = strings.TrimSpace(s) // a file usually ends in a newline
-	if strings.ContainsFunc(s, unicode.IsControl) {
-		fmt.Fprintln(stderr, "mytool: the token holds a control character")
-		return "", errUsage
+	switch {
+	case s == "":
+		fmt.Fprintf(stderr, "mytool: no token in %s — put it there, or name a file with -token-file or MYTOOL_TOKEN_FILE\n", from)
+	case strings.ContainsFunc(s, unicode.IsControl):
+		fmt.Fprintf(stderr, "mytool: the token in %s holds a control character — write only the token, on one line\n", from)
+	default:
+		return Secret(s), nil
 	}
-	return Secret(s), nil
+	return "", errUsage
 }
 ```
 
 MUST NOT take a secret on the command line, as a flag's value or as an argument: it
-shows up in `ps` and in shell history. A missing token file is an error, never a
-silent fall-through to no token — that answers "not signed in" and sends the reader
-looking in the wrong place. So is a secret that holds a control character: a second
+shows up in `ps` and in shell history. A missing token file or an empty token is an
+error, never a silent fall-through to no token — that answers "not signed in" and sends
+the reader looking in the wrong place. So is a secret that holds a control character: a second
 line in the file would make `net/http` refuse the header on every request.
 
 **The same holds for a program the tool runs:** a secret never travels on its command
@@ -233,8 +238,7 @@ Expose it as a `version` subcommand or
 
 **This reader is for printing, not for naming files.** `unknown` and a repeated
 `+dirty` are harmless in a `-version` line and destructive as a cache-buster on
-`immutable` static assets — a tool that also serves assets uses the three-case
-reader in [go-performance.md](go-performance.md) instead.
+`immutable` static assets.
 
 One trap, silent in both directions: **a v2+ tag only stamps as itself when the
 module path carries the matching major suffix** (`github.com/you/tool/v2`).
@@ -259,8 +263,8 @@ are in [operations/web-application.md](../operations/web-application.md)
 
 `run` takes its streams and args, so tests need no process machinery. A test
 never lets the developer's shell pick the server or the token: it clears every
-`MYTOOL_*` variable and points `-addr` at a server it starts itself, so a
-configured shell cannot send its real token to the real API:
+`MYTOOL_*` variable, writes its own token file and points `-addr` at a server it starts
+itself, so a configured shell cannot send its real token to the real API:
 
 ```go
 func TestRun_Fetch(t *testing.T) {
@@ -268,13 +272,17 @@ func TestRun_Fetch(t *testing.T) {
 	for _, k := range []string{"MYTOOL_ADDR", "MYTOOL_TOKEN", "MYTOOL_TOKEN_FILE"} {
 		t.Setenv(k, "")
 	}
+	tokenFile := filepath.Join(t.TempDir(), "token")
+	if err := os.WriteFile(tokenFile, []byte("test-token\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// answer the way the real API does
 	}))
 	t.Cleanup(srv.Close)
 
 	var stdout, stderr bytes.Buffer
-	args := []string{"fetch", "-addr", srv.Listener.Addr().String(), "-limit", "2"}
+	args := []string{"fetch", "-addr", srv.Listener.Addr().String(), "-token-file", tokenFile, "-limit", "2"}
 	err := run(t.Context(), args, &stdout, &stderr)
 	if err != nil {
 		t.Fatalf("run: %v (stderr: %s)", err, stderr.String())
