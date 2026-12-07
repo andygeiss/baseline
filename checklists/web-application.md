@@ -34,7 +34,7 @@ so. No waiver for any of those; there is a fix.
 - [ ] Keyboard-only walkthrough succeeds
 - [ ] Focus visible
 - [ ] `lang` names the page's language
-- [ ] README links to this baseline
+- [ ] README links to this baseline, https://github.com/andygeiss/baseline
 - [ ] Any waived rule recorded in `README.md`'s six-field waiver format
 - [ ] `SPEC.md` at the repo root, shaped by `README.md` *The task brief*
 - **The brief:**
@@ -73,7 +73,7 @@ required reading, not a trigger.
 `patterns/go-config.md` — the `Config` struct: flags over env over defaults.
 
 - [ ] Parsed and validated in `main` before the DB opens or the listener binds
-- [ ] `internal/` never calls `os.Getenv`
+- [ ] `internal/` never reads the environment
 - [ ] Settings that are only valid together are checked as a pair (rule 7)
 - [ ] A secret arrives as a file, never as a flag value or an environment variable — tier 1
 - [ ] A secret is its own type, and `Config.LogValue` allowlists the safe fields — tier 1
@@ -500,5 +500,5 @@ boxes are tier 1.
   - [ ] The deployment sets `ENV=prod` and `BASE_URL` — tier 1
   - [ ] TLS terminates there
   - [ ] The app is reachable from nothing else
-  - [ ] The proxy writes its own `X-Forwarded-For`
+  - [ ] The proxy discards the client's `X-Forwarded-For` and writes its own
 - [ ] Deployed and rolled back at least once by the operations runbook
