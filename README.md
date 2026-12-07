@@ -172,9 +172,8 @@ below is what it currently catches, not the definition.
 the list below, and a checklist box each name the rule in a few words and point at it.
 None of them repeats its conditions: a
 condition copied to four places drifts in three of them. A condition found only in a
-header, in this list, or in a box is a defect — move it into the rule, and only then
-trim the copy. The 2026-11-10 run brought the documents it read to this form; what it
-left is in [VERIFICATION.md](VERIFICATION.md) *Owed*.
+header, in this list, or in a box is a defect. The 2026-11-10 run brought the documents
+it read to this form; what it left is in [VERIFICATION.md](VERIFICATION.md) *Owed*.
 
 - The request surface: the cross-origin check and no mutation on a GET, the request
   body cap, and the ops listener never proxied
@@ -233,7 +232,7 @@ that positional definition died when routing and the definition of done became o
 and the security boxes scattered across the topics that fire them.
 
 There is no waiver form for a tier-1 rule; there is a fix. **A rule that meets the test
-but is not listed here is still tier 1** — say so, and fix this section.
+but is not listed here is still tier 1** — say so.
 
 **Tier 2 — Shape. Waived only on the record.** The mandated stack and the structural
 patterns: no framework, no hand-written JavaScript, the project layout, config
@@ -254,8 +253,8 @@ the README, and stay consistent. No waiver needed — choosing is the rule.
 **When two rules collide,** tier 1 beats tier 2, and tier 2 beats tier 3. Inside one tier, the more specific
 document wins: a `patterns/` rule beats a `stack/` rule, which beats a `project-types/`
 table row. **A collision you cannot resolve that way is a defect in this repository,
-not a judgement call** — tell the user, pick the safer reading to keep moving, and fix
-the corpus so the next reader never meets it.
+not a judgement call** — tell the user, pick the safer reading to keep moving, and say
+so.
 
 **Recording a waiver.** A tier-2 waiver lives in the project's own README, in a section
 a reader can find (`## Waived baseline rules` when the list is only waivers,
@@ -265,7 +264,7 @@ the rule, not the heading:**
 ```markdown
 - **No hand-written JavaScript** ([stack/html.md](...)) — waived 2026-08-15 by Andy.
   The barcode scanner needs `getUserMedia`, which has no hypermedia equivalent.
-  Scoped to `web/static/js/scan.js`, 40 lines, no build step, CSP updated to match.
+  Scoped to `web/static/js/scan.js`, 40 lines, no build step.
 ```
 
 Every entry states the rule, the document, the date, who decided, why in one sentence,
@@ -442,10 +441,11 @@ paragraph in two files is a status paragraph that goes stale in one of them.
 ### Size budgets
 
 **Budget the read path, never the repository.** The repository total is vanity: this file
-and [VERIFICATION.md](VERIFICATION.md) are a tenth of it and sit on no read path at
-all, while the floor every web application pays before its first line of code is the
-number that actually hurts. `make tokens` prints every budget below, plus the repository
-total as a report it never gates on.
+and [VERIFICATION.md](VERIFICATION.md) are a tenth of it and, but for this file's *The
+task brief* and *Which rules can be waived*, sit on no read path, while the floor every
+web application pays before its first line of code is the number that actually hurts.
+`make tokens` prints every budget below, plus the repository total as a report it never
+gates on.
 
 Two budgets cap a single document:
 
