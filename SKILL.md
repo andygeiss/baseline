@@ -57,8 +57,8 @@ true, nothing outside *guardrails* changed.
 ## Already inside a baseline project?
 
 A change does not need the build-from-scratch protocol. If the repository has the
-`Makefile` from [stack/makefile.md](stack/makefile.md) and the layout from
-[patterns/go-project-layout.md](patterns/go-project-layout.md), it is a baseline project:
+`Makefile` from [stack/makefile.md](stack/makefile.md) and the layout the *Every …*
+section of its checklist names, it is a baseline project:
 
 1. Open the matching [checklists/](checklists/) document — `web-application.md`,
    `cli-tool.md`, or `library.md`. Read the sections your change fires, and open the
