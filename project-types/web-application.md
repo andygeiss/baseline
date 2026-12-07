@@ -62,10 +62,11 @@ is a decision already made.
 ## Architecture defaults
 
 - **One binary, one process.** HTTP server, background jobs, and static assets in a
-  single Go binary, correct on its own — no supervisor, no start script, no second
-  process it depends on. A deployment MAY run companion services beside it (a TLS proxy,
-  a backup replicator); the application MUST NOT need any of them to be correct, and its
-  code MUST NOT name one.
+  single Go binary — no supervisor, no start script. In a deployment the TLS proxy is
+  not optional: the per-IP rate limiter trusts the `X-Forwarded-For` it writes
+  ([operations/web-application.md](../operations/web-application.md)). A deployment MAY
+  run other companion services beside it (a backup replicator); the application MUST NOT
+  need any of them to be correct, and its code MUST NOT name one.
 - **Server-side state.** Session data lives in SQLite and the cookie carries only a
   random token, so the browser holds that token and rendered HTML, nothing else — but a
   WebAssembly client's program page, which also holds its module
@@ -87,5 +88,4 @@ Re-read the brief, then walk the boxes of that same file before calling any mile
 complete.
 
 [baseline-reference](https://github.com/andygeiss/baseline-reference) implements this
-document end to end (deviations in its README). When a rule here is ambiguous, read how
-the reference does it.
+document end to end (deviations in its README).
