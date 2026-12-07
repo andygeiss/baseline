@@ -33,8 +33,10 @@ code, and there when it changes only the server.**
   ([patterns/go-http-server.md](../patterns/go-http-server.md)). A deployment
   that stops it is normal traffic, not an incident.
 - **Keeps its state in one place** — the database at `$DATABASE_URL`, and
-  anything else it writes beside that file, in the same directory. It assumes no
-  other path is writable.
+  anything else it writes beside that file, in the same directory. Its temporary
+  files need a writable `$TMPDIR`, or `/tmp` when that is unset: SQLite spills
+  large sorts and indexes to one, and a large upload too. It assumes no other path
+  is writable.
 - **Stamps its own version** from VCS data, no ldflags — see *Version stamping*.
 
 ## The deployment's side
@@ -48,10 +50,11 @@ code, and there when it changes only the server.**
   default is loopback, which is right on a laptop and wrong the moment the
   process sits behind a network boundary of its own — the app binds what it is
   told and cannot tell the difference.
-- **The proxy adds TLS and compression, never correctness.** The application
-  answered on plain HTTP before the proxy existed, and must still.
+- **The proxy adds TLS, compression, and the `X-Forwarded-For` the rate limit
+  keys on.** The application answered on plain HTTP before the proxy existed, and
+  must still.
 - **A writable, persistent directory** — the one holding `$DATABASE_URL` — that
-  survives restarts and redeployments.
+  survives restarts and redeployments, and a writable `$TMPDIR` or `/tmp`.
 - **Secret files**, one per secret, in the directory named by
   `$CREDENTIALS_DIRECTORY` ([patterns/go-config.md](../patterns/go-config.md)).
   Never environment variables, never flags.
@@ -130,9 +133,9 @@ they arrive as files. The parser that produces all of it is
 Every default MUST produce a working app on `127.0.0.1:8080` with an empty
 environment ([patterns/go-config.md](../patterns/go-config.md) rule 3). A
 deployment overrides what it must; it never needs to patch the binary.
-**A proxied deployment MUST set `BASE_URL` and `ENV=prod`.** The binary refuses
-`ENV=prod` without `BASE_URL` or without the `smtp-key` secret file
-([patterns/go-config.md](../patterns/go-config.md)). Under `dev`, an unset `BASE_URL`
+**A proxied deployment MUST set `BASE_URL` to its `https://` origin, and
+`ENV=prod`.** The binary refuses `ENV=prod` without `BASE_URL` or without the
+`smtp-key` secret file ([patterns/go-config.md](../patterns/go-config.md)). Under `dev`, an unset `BASE_URL`
 mails links to `http://127.0.0.1:8080`. Left at `dev`, `ENV` sends the session cookie
 without `Secure`
 ([patterns/go-auth-sessions.md](../patterns/go-auth-sessions.md)) and lets the log mail
