@@ -182,12 +182,13 @@ after the arguments parsed. Printing happens in exactly one place per failure ki
 
 ## Secrets
 
-**Secrets arrive as files, not as flags and not as environment variables.** Both easy
-options leak: a flag value shows up in `ps`, in shell history, and in any process
-listing; an environment variable is inherited by every child process and printed by
-whatever inspects the running service. A file is neither. The deployment puts one file
-per secret in a directory and names that directory in `$CREDENTIALS_DIRECTORY` — the
-contract is in [operations/web-application.md](../operations/web-application.md).
+**Secrets arrive as files, not as flags and not as environment variables, and never with a
+default.** Both easy options leak: a flag value shows up in `ps`, in shell history, and in
+any process listing; an environment variable is inherited by every child process and
+printed by whatever inspects the running service. A file is neither. A default
+(`cmp.Or(key, "dev-secret")`) ships to production the day somebody forgets the real one.
+The deployment puts one file per secret in a directory and names that directory in
+`$CREDENTIALS_DIRECTORY` — the contract is in [operations/web-application.md](../operations/web-application.md).
 
 `readCredential(name)` is the whole mechanism. It reads the named file in that directory
 and `strings.TrimSpace`s the trailing newline. An unset `$CREDENTIALS_DIRECTORY` returns
@@ -275,8 +276,6 @@ first case passes on `LogValue` alone and only the second one proves the field's
   the worst version, untestable in every version.
 - ❌ `log.Fatal` inside the parser. It skips deferred cleanup and cannot be tested;
   return the error and let `main` own the exit code.
-- ❌ Defaulting a secret (`cmp.Or(os.Getenv("SMTP_KEY"), "dev-secret")`). The default
-  ships to production the day somebody forgets to configure the real one.
 - ❌ A secret in a **committed** `.env` file. An *uncommitted* one that `make run`
   sources ([stack/makefile.md](../stack/makefile.md) rule 6) is a developer's own
   machine, gitignored, and never how a deployment gets a secret. A service's names
