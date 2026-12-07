@@ -38,8 +38,8 @@ Hand the file over the way that user takes files, with its `sha256`.
   tagged.
 - Patch = fixes, minor = new flags/subcommands, **major = any breaking change to
   the observable contract**: flag names and defaults, exit codes, `-json` field
-  names, or the meaning of stdout output. Scripts depend on all of these; treat
-  them like a library API.
+  names, or the meaning of stdout output, a minor while the module is v0. Scripts
+  depend on all of these; treat them like a library API.
 - **A major past v1 moves the module path too** — `github.com/andygeiss/<tool>/v2`
   in `go.mod`, in every internal import, and in every install line, before the tag
   exists. Skip it and
