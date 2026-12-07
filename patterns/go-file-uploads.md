@@ -2,12 +2,6 @@
 
 **Tier 1** (safety — never waived) · Last verified: 2026-09-08
 
-Refusing the client's filename and the client's content type, deciding the type by
-sniffing the bytes, serving every file through a handler rather than a file server, the
-`Content-Disposition` default, keeping the boost off every link to a file, and the janitor's two limits are tier 1.
-Rule 1 below and where the bytes live are tier 2: getting either wrong loses a field or
-leaves garbage, and neither hands anything over.
-
 [go-authorization.md](go-authorization.md) rules rows. **A file is a row and a URL, and
 the URL is where those rules stop applying.** A static file server has no actor to name,
 and a browser handed the wrong content type runs what it was sent. Both failures pass
@@ -126,8 +120,9 @@ the database — `Create`, `Rename`, `Open`, `Remove`, never a joined path. `os.
 descriptor, so a name that climbs out with `..` or through a symlink is refused by the
 `openat` itself instead of by a check somebody has to remember. The janitor and the deletion path both
 join a database string to a directory. Writes still go to
-a temp file in the **same directory** and are renamed into place — `os.Rename` is atomic
-within a filesystem and fails across one.
+a temp file in the **same directory**, written, `Sync`ed, closed and then renamed into
+place: without the `Sync` a crash can leave the new name on an empty file. `os.Rename`
+is atomic within a filesystem and fails across one.
 
 **A blob needs no delete order and no sweeper:** the row *is* the bytes.
 
