@@ -56,12 +56,11 @@ func NewClient(baseURL, key string) *Client {
   empty struct silently drops.
 - **One transport, reused.** A transport per request defeats connection
   pooling and leaks file descriptors under load.
-  The `Client` struct exists to make reuse the only convenient option.
 - **The package exposes domain methods, not HTTP.** `Forecast(ctx, city)
   (domain.Forecast, error)` — never a `*http.Response`. The rest of the app
   should not know this dependency speaks HTTP, so swapping it for a fake in
   tests is one small interface, per [go-testing.md](go-testing.md).
-- MUST NOT set `InsecureSkipVerify`. A certificate that fails to verify is the
+- MUST NOT set `InsecureSkipVerify` — tier 1. A certificate that fails to verify is the
   system working.
 
 ## The timeout ladder
@@ -128,7 +127,11 @@ func (c *Client) Forecast(ctx context.Context, city string) (domain.Forecast, er
 
 	var out domain.Forecast
 	if err := json.UnmarshalRead(io.LimitReader(resp.Body, 1<<20), &out); err != nil {
-		return domain.Forecast{}, fmt.Errorf("weather: decode forecast: %w", cmp.Or(ctx.Err(), errors.New("malformed answer"))) // the decoder's text quotes the answer
+		cause := cmp.Or(ctx.Err(), errors.New("malformed answer")) // the decoder's text quotes the answer
+		if errors.Is(err, context.DeadlineExceeded) {
+			cause = context.DeadlineExceeded // the client's Timeout, mid-body
+		}
+		return domain.Forecast{}, fmt.Errorf("weather: decode forecast: %w", cause)
 	}
 	return out, nil
 }
@@ -276,8 +279,7 @@ the first caller already got it, and otherwise asks the server and stores the an
 failed lookup returns the error and stores nothing, so **this request fails and the next
 one tries again**.
 
-The mutex is the whole concurrency story: requests overlap, and the lookup should happen
-once. `sync.OnceValue` is the shorter form when the value needs no context and cannot fail
+`sync.OnceValue` is the shorter form when the value needs no context and cannot fail
 — but it caches a *failure* forever if you bend it into one, which is why a fallible lookup
 uses the mutex and leaves the next request free to retry.
 
@@ -312,5 +314,5 @@ back. Document nil as a programmer error.
 
 ## Anti-patterns
 
-- ❌ resty, retryablehttp, gorequest, a circuit-breaker package: none of these
-  are on the approved list in [stack/go.md](../stack/go.md).
+- ❌ resty, retryablehttp, gorequest, a circuit-breaker package, README or not: each
+  brings a retry or failure policy of its own, and `do`'s contract is the only one.
