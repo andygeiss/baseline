@@ -149,6 +149,8 @@ entries: the eighth release to go out with the gate not met.
 **v6.0.2 moved only the Go pin, to 1.27.4** (`0f22ef3`), on Andy's word: GO-2026-6859
 fails `govulncheck` for every `net/http` program below it. No pass read the change, and
 the reset-address high still stands: the ninth release to go out with the gate not met.
+Its tags in both repositories are local, unpushed, and it has no release page:
+condition 5 is owed for it.
 
 **Conditions 2 and 4 were one sentence until 2026-08-18, and it was one no release
 could meet.** It read "`./verify.sh` exits 0 against the exact baseline commit
@@ -598,7 +600,7 @@ offered by waiver, and the decision says so.
     loading it.
   - Which of the undeclared rules above are tier 1.
   - Whether `patterns/go-authorization.md` keeps the second-mux shape.
-  - Whether a tool's `go.mod` says `go 1.27.3`, so that `go install` on an older 1.27
+  - Whether a tool's `go.mod` says `go 1.27.4`, so that `go install` on an older 1.27
     cannot build it below the security floor.
   - The pass-1 rule changes, each open to a veto: no mutation on a GET and *Never log*
     as tier 1; the session token hashed in the store, a deleted session row kept empty,
@@ -663,9 +665,6 @@ against it (98 steps). Two things are behind, and condition 2 needs each settled
   or a waiver is a decision.
 - **Making a token answers its POST at 200,** the medium above. Its README lists that
   too, as not waived.
-
-Ahead of this corpus: its address write names the password counter, which no rule here
-asks for.
 
 Found in the reference beside the rules it was held against, and not fixed there:
 `gochat` validates its `-addr` at the first request, not when it parses, so a bad one
