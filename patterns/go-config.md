@@ -175,7 +175,7 @@ after the arguments parsed. Printing happens in exactly one place per failure ki
    default, validated at boot.** `BASE_URL` is the one this baseline names: no request
    carries a trustworthy answer for where the app lives, so
    [go-email.md](go-email.md)'s tier-1 rule has nothing to build a link from without it.
-   The fallback is the listener's own address, so `parseConfig` refuses `ENV=prod` without it.
+   The fallback is the listener's own address, so `parseConfig` refuses `ENV=prod` without it, or with an http one.
 9. **The sender address is refused at boot when it holds a carriage return or newline.**
    It is written into every mail header unchecked after that
    ([go-email.md](go-email.md)).
