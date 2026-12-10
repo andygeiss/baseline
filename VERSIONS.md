@@ -1,6 +1,6 @@
 # Pinned Versions
 
-**Last verified: 2026-12-04.** These are the versions all new projects MUST use.
+**Last verified: 2026-12-10.** These are the versions all new projects MUST use.
 If your training data disagrees, this file wins. Verify against the source links
 when updating this file.
 
@@ -22,7 +22,7 @@ model request. See [patterns/go-llm-adapter.md](patterns/go-llm-adapter.md).
 
 | Component | Pinned version | Released | Notes |
 |---|---|---|---|
-| Go | **1.27.4** | 2026-11-10 | A security release, so 1.27.4 is the floor: below it, `govulncheck` fails every program that uses `net/http`, server or client. It fixes GO-2026-6859 in `net/http` and eleven in cgo builds. Re-verify at 1.28.1, about March 2027. |
+| Go | **1.27.5** | 2026-12-08 | A security release, so 1.27.5 is the floor. It fixes `encoding/json`, `encoding/json/v2`, `mime`, `mime/multipart` and `net/http`; on 2026-12-10 `govulncheck` did not know these yet. Re-verify at 1.28.1, about March 2027. |
 | htmx | **4.0.2** | 2026-11-18 | Stable; a breaking, fetch-based rewrite of 2.x, adopted at 4.0.0 on Andy's call. npm's `latest` still names 2.x; read `next`. |
 | SQLite driver | **v1.64.0** | 2026-12-01 | `modernc.org/sqlite`. The tier-1 pragmas are only as good as the driver: v1.42.1 cancelled unrelated queries. [patterns/go-sqlite.md](patterns/go-sqlite.md) rule 7 needs v1.61.1, rule 10's `StrictPragmas` v1.60.0. |
 | scs (sessions) | **v2.9.0** | 2025 | `alexedwards/scs/v2`. Bundled `sqlite3store` not used (single-pool API defeats the read/write pool split) — see [patterns/go-auth-sessions.md](patterns/go-auth-sessions.md). |
