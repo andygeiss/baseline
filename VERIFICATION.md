@@ -161,6 +161,11 @@ documents are listed unread. It carries the pins since v6.0.2 (htmx 4.0.2,
 removal of the per-document 90-day warning: the tenth release to go out with the gate
 not met.
 
+**v6.0.4 moved only the Go pin, to 1.27.5** (`828a2d0`), on Andy's word ("push and tag"):
+a security release for `encoding/json`, `encoding/json/v2`, `mime`, `mime/multipart` and
+`net/http`, whose advisories were not yet in the vulnerability database on 2026-12-10. No
+pass read the change: the eleventh release to go out with the gate not met.
+
 **Conditions 2 and 4 were one sentence until 2026-08-18, and it was one no release
 could meet.** It read "`./verify.sh` exits 0 against the exact baseline commit
 being tagged" — but the run record then lived in this file and named the reference
