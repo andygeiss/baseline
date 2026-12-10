@@ -598,8 +598,7 @@ stay here unread: `STYLE.md`, `VERSIONS.md`, `project-types/cli-tool.md`,
 
 ### The reference, behind this corpus
 
-The reference follows `5e657bb`, which removed the per-document 90-day warning after the
-run of 2026-12-07: its `SPEC.md` pins that commit, and `make check`, `make ci` and `./verify.sh` exit 0
+The reference follows `828a2d0`, which moved the Go pin to 1.27.5 on 2026-12-10: its `SPEC.md` pins that commit, and `make check`, `make ci` and `./verify.sh` exit 0
 against it (101 steps). Two things are behind, and condition 2 needs each settled:
 
 - **Attachments are blobs under a 3 MiB cap.** `patterns/go-file-uploads.md` keeps a
